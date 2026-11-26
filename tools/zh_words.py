@@ -44,7 +44,10 @@ the app's table lacks) and the exceptions (DATA.zhx, exam/zh.json "x"); no per-t
   "score|pinyin<TAB>English[<TAB>source]" lines, the default reading first (empty for a character CC-CEDICT lacks,
   kept for its score). Source: none = CC-CEDICT, 'w' = Wiktionary, 'l' = the Wiktionary word's literal sense by its
   parts ("literally: 很 very + 多 many", `literal()`; always the last line, never a reading a sentence picks, not
-  added when the word is only a cross-reference). The sheet labels each line and shows 'l' as "Or, literally".
+  added when the word is only a cross-reference). The sheet labels each line and shows 'l' as "Or, literally";
+  'L' = the same line shown FIRST ("Literally", then "Or, as one word"): a two-character Wiktionary word that is rare
+  (jieba under 100: 多指, 常會), or has only old / dialect senses, or is common (300+) with one (他家 "his home", not
+  "(dialect) he"). A Wiktionary line's senses: Taiwan ones first, literary / archaic / dialect ones last (國曆).
 `check()` runs the browser's rule here.
 
     import zh_words
@@ -551,6 +554,9 @@ class Model:
         lines = {}
         for p, en in rows:
             en2 = [g for g in en if not g.startswith(CL)]
+            if src:   # Wiktionary: Taiwan senses first, then the plain ones, literary / archaic / dialect ones last
+                en2 = [x for g in en2 for x in re.split(r'; (?=\()', g)]
+                en2.sort(key=lambda g: 0 if g.startswith('(Tw)') or g.startswith('(Taiwan)') else 2 if WK_OLD.match(g) else 1)
             # the senses that decide minor or not (the order of the readings): its own, plus, as before Wiktionary
             # and the wider REF, the same reading of a word "variant of X" names directly (與 yú → 歟)
             own = list(en2)
@@ -626,6 +632,14 @@ class Model:
                      [norm_num(rs[i][0]) for i in order])
                 lit = rs[0][2] == 'w' and not REF.match(rs[0][1][0] if rs[0][1] else '') and self.literal(w)
                 if lit:                        # last: never a reading the sentence picks (read_words: single characters)
+                    # a common two-character word with some old / dialect sense is more likely meant literally in the
+                    # text (他家 "his home", not "(dialect) he"): 'L', the sheet shows the literal sense first (Shūjià)
+                    own = [g for x in rs for g in x[3]]
+                    # (also a rare one, jieba under 100: 多指 "polydactyly" in 多指…, 常會 "regular meeting" in 常會…)
+                    f = max(self.freq.get(x, 0) for x in self.forms(w))
+                    if len(w) == 2 and own and (f < 100 or all(WK_OLD.match(g) for g in own)
+                                                or f >= 300 and any(WK_OLD.match(g) for g in own)):
+                        lit[2] = 'L'
                     r[1].append(lit)
             else:
                 r = (q, [], [])

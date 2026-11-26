@@ -46,7 +46,7 @@ def item(hanji, tailo, en, lesson):
     rnd = random.Random(t)
     w3 = render(nb, rnd.choice(wrong), c0) if wrong else None
     opts = {spoken, t, _form(all_changed), _form([w3] + _syls(spoken)[1:]) if w3 else t}
-    opts = [o for o in opts if o]
+    opts = sorted(o for o in opts if o)   # sorted first: a set's order changes from one run to the next
     if len(opts) < 3:
         return None
     steps = []

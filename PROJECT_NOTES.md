@@ -60,6 +60,7 @@ course files as a model for pacing and structure only (kept in the git-ignored `
   cut differently; scores and the readings and their order of every word already there unchanged; word cards
   unchanged. Not taken: Shūjià's READ_MAIN (a character's reading inside words; wrong for stand-alone 都, 長).
   **The private module's `exam/zh.json` must be rebuilt** (the public table gained words).
+  Same day, second pass: a rare (jieba under 100) two-character Wiktionary word, or a common one with an old / dialect sense, shows its literal sense first (他家 "his home", 常會, 多指: 367 words); a Wiktionary line lists Taiwan senses first and literary / archaic / dialect ones last (國曆 "(Tw) Gregorian Calendar" first). Cut, readings and cards unchanged. `tools/tone_drill.py`: the options are sorted before the seeded shuffle, so two builds give the same page.
 
 ## Repository rules
 - Public repo: no exam papers, answers, recordings, transcripts, tokens or text derived from the ministry's exam

@@ -1615,9 +1615,11 @@ const zhSenses = w => (ZH[w] || '').replace(/^[^|]*\|/, '').split('\n').filter(B
 const zhPy = p => p.split(' ').map((y, i) => (i && /^[aeoāáǎàēéěèōóǒò]/i.test(y) ? "'" : '') + y).join('');   // dì èr -> dì'èr
 function openZh(el, back0) {
   // a line: pinyin, English[, source]: 'w' a word CC-CEDICT lacks, from English Wiktionary (Shūjià's file); 'l' that
-  // word's literal sense by its parts (always last). Han words in the English ("variant of 什麼") are tappable too.
+  // word's literal sense by its parts (always last; 'L': shown first). Han words in the English ("variant of 什麼") are tappable too.
   const w = el.dataset.z, S1 = zhSenses(w), r = +el.dataset.r || 0, sh = $('#sheet');
-  const lit = S1.length && S1[S1.length - 1][2] === 'l' ? S1[S1.length - 1] : null, S0 = lit ? S1.slice(0, -1) : S1;
+  // 'L': the literal sense comes first (a common word with an old / dialect sense, or a rare one: 他家, 常會)
+  const lit = S1.length && /^[lL]$/.test(S1[S1.length - 1][2] || '') ? S1[S1.length - 1] : null, S0 = lit ? S1.slice(0, -1) : S1;
+  const litFirst = lit && lit[2] === 'L', litHTML = h => lit ? `<div class="wc-sec zother"><h3>${h}</h3><p><span class="zpy" lang="zh-Latn-pinyin">${esc(lit[0])}</span> — ${zhLine(lit[1].replace(/^literally: /, ''))}</p></div>` : '';
   const S = S0[r] ? [S0[r], ...S0.filter((y, i) => i !== r)] : S0;   // the reading in this sentence first
   // opened from a word card or a note (or another Mandarin word): a way back to it
   const back = back0 || (sh.classList.contains('open') && sh.contains(el) ? sh._reopen : null);
@@ -1626,9 +1628,10 @@ function openZh(el, back0) {
   const src = y => y[2] === 'w' ? 'Wiktionary' : 'CC-CEDICT', wk = S.some(y => y[2] === 'w');
   sh.innerHTML = `<div class="grab"></div><div class="wc-top"><div><span class="zlab">華語 · Mandarin</span><div class="wc-h" lang="zh-Hant">${esc(w)}</div><div class="wc-t zpy" lang="zh-Latn-pinyin">${esc(S.length ? zhPy(S[0][0]) : '')}</div></div><div class="wc-btns"><button class="x" aria-label="Close">×</button></div></div>
     ${back ? `<button class="btn small line zback">‹ Back to ${esc(back.label)}</button>` : ''}
-    ${S.length ? `<div class="wc-sec zhere"><h3>${S.length > 1 ? 'Here' : 'Dictionary'} · ${src(S[0])}</h3><p><span class="zpy" lang="zh-Latn-pinyin">${esc(S[0][0])}</span> — ${zhLine(S[0][1] || '')}</p></div>` : ''}
+    ${litFirst ? litHTML('Literally') : ''}
+    ${S.length ? `<div class="wc-sec zhere"><h3>${litFirst ? 'Or, as one word' : S.length > 1 ? 'Here' : 'Dictionary'} · ${src(S[0])}</h3><p><span class="zpy" lang="zh-Latn-pinyin">${esc(S[0][0])}</span> — ${zhLine(S[0][1] || '')}</p></div>` : ''}
     ${S.length > 1 ? `<div class="wc-sec zother"><h3>Other readings</h3><ol>${S.slice(1).map(y => `<li><span class="zpy" lang="zh-Latn-pinyin">${esc(y[0])}</span> — ${zhLine(y[1] || '')}${src(y) !== src(S[0]) ? ` <small>(${src(y)})</small>` : ''}</li>`).join('')}</ol></div>` : ''}
-    ${lit ? `<div class="wc-sec zother"><h3>Or, literally</h3><p><span class="zpy" lang="zh-Latn-pinyin">${esc(lit[0])}</span> — ${zhLine(lit[1].replace(/^literally: /, ''))}</p></div>` : ''}
+    ${lit && !litFirst ? litHTML('Or, literally') : ''}
     <div class="wc-src">A Mandarin word, cut and read automatically (not checked by a person). Pinyin and senses: CC-CEDICT (MDBG, CC BY-SA 4.0)${wk ? '; this word, which CC-CEDICT lacks: English Wiktionary (via kaikki.org and Shūjià, CC BY-SA 4.0)' : ''}.</div>`;
   $('.x', sh).onclick = closeSheet;
   if (back) $('.zback', sh).onclick = () => back.open();
