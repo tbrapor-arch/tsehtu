@@ -49,6 +49,17 @@ course files as a model for pacing and structure only (kept in the git-ignored `
   repeats the build's cut (`make app` fails if it would differ). Texts stay unaltered (MOE: CC BY-ND).
   The card's "Mandarin" equivalents list keeps its own pinyin. Not tappable: theme vocabulary's Mandarin column and
   grammar/podcast-chapter lists (inside tappable rows/buttons), the review card's 華語 line.
+- **Mandarin sheet, Shūjià's dictionary improvements** (26 Nov 2026): words CC-CEDICT lacks come from Shūjià's
+  Wiktionary file (`data/raw/shujia/wikt.txt`, pinned and checked in `data/fetch.sh`; English Wiktionary via
+  kaikki.org, CC BY-SA 4.0). One counts as a word of the cut only if jieba's dictionary has it and Wiktionary gives it a
+  modern sense (not a name, not only literary / archaic / dialect / slang, not a wish like 身體健康; not number +
+  measure word); its sheet says "Wiktionary" and adds "Or, literally" (the sense by its parts: 很多 → 很 + 多).
+  Cross-references ("variant of / see / used in X[pinyin]") show X's senses after them, and X is tappable in the
+  sheet ("‹ Back" to the word before); Han words in any English sense are tappable. 只 after a number reads zhī.
+  Table 14,272 → 15,156 words (737 from Wiktionary, 162 pieces of words now cut whole dropped); 1,240 of 13,628 texts
+  cut differently; scores and the readings and their order of every word already there unchanged; word cards
+  unchanged. Not taken: Shūjià's READ_MAIN (a character's reading inside words; wrong for stand-alone 都, 長).
+  **The private module's `exam/zh.json` must be rebuilt** (the public table gained words).
 
 ## Repository rules
 - Public repo: no exam papers, answers, recordings, transcripts, tokens or text derived from the ministry's exam

@@ -16,7 +16,10 @@ The cut (the Shūjià reader's model, jieba-style)
   * Only CC-CEDICT words count as words of two or more characters: a jieba word CC-CEDICT lacks (很快, 件事, 可用) is
     cut into CC-CEDICT words, so every tap opens a real CC-CEDICT entry. Measured on 6,000 of the app's texts, letting
     those words in (and showing them as their parts, as Shūjià does) changed 70 cuts, mostly for the worse
-    (可/用/來 for 可/用來, 某/件事/情, 車/窗).
+    (可/用/來 for 可/用來, 某/件事/情, 車/窗). Except a word of Shūjià's Wiktionary file (words CC-CEDICT lacks):
+    it counts if jieba's dictionary has it and `wikt_word()` finds a modern sense (not a name, not only literary /
+    archaic / dialect / slang (WK_OLD), not an exclamation or wish; not number + measure word: 一本). 很多, 這次,
+    豬腳, 便當盒 are now whole (26 Nov 2026: 1,240 of 13,628 texts cut differently, other scores unchanged).
   * Integer scores: the browser repeats the exact same cut from the table (zhCut in the template).
 
 The readings (numbered pinyin, CC-CEDICT's, mainland standard; 一 and 不 in their citation tones, as dictionaries write)
@@ -24,6 +27,11 @@ The readings (numbered pinyin, CC-CEDICT's, mainland standard; 一 and 不 in th
     (word overrides), else for one character the reading used by the most frequent words (CC-CEDICT × jieba, as
     Shūjià's READ_MAIN), for a longer word its HSK reading, else pypinyin's reading of the word (phrase dictionary),
     else the CC-CEDICT reading with most senses; "used in / variant / archaic" readings and names last.
+  * Cross-references ("variant of / see / used in / abbr. for X[pinyin]", REF) are followed: X's senses of that
+    reading come after them (`ref_target()`), and X joins the table so it is tappable in the sheet. Which readings are
+    minor, and so their order, is decided as before (on the word's own senses), so no word changed order.
+  * 只 after a number or 這/那… reads zhī (the measure word, Shūjià's CTX_READ). Shūjià's newer READ_MAIN list (a
+    character's reading inside words) is not taken: a stand-alone 都, 長 would read dū, zhǎng.
   * Per occurrence: a single character standing as a word gets the reading `rule()` gives from the words around it in
     the computed cut (V得 de, 我得 děi, 睡不著 zháo, 委婉地 de, 長出 zhǎng, 還錢 huán, 為了 / 為他 / 為…而 wèi but
     以…為 wéi, 數一數 shǔ…), kept only if CC-CEDICT lists it for that character. A longer word keeps its default
@@ -33,8 +41,10 @@ The readings (numbered pinyin, CC-CEDICT's, mainland standard; 一 and 不 in th
 
 Shipped: one table {word: entry} (DATA.zh in the app page; exam/zh.json "w" in the private module: only the words
 the app's table lacks) and the exceptions (DATA.zhx, exam/zh.json "x"); no per-text cut. Entry:
-  "score|pinyin<TAB>English" lines, the default reading first (empty for a character CC-CEDICT lacks, kept for its
-  score)
+  "score|pinyin<TAB>English[<TAB>source]" lines, the default reading first (empty for a character CC-CEDICT lacks,
+  kept for its score). Source: none = CC-CEDICT, 'w' = Wiktionary, 'l' = the Wiktionary word's literal sense by its
+  parts ("literally: 很 very + 多 many", `literal()`; always the last line, never a reading a sentence picks, not
+  added when the word is only a cross-reference). The sheet labels each line and shows 'l' as "Or, literally".
 `check()` runs the browser's rule here.
 
     import zh_words
@@ -44,7 +54,8 @@ the app's table lacks) and the exceptions (DATA.zhx, exam/zh.json "x"); no per-t
     zh_words.check(texts, DATA['zh'], DATA['zhx'])   # -> number of texts the browser would show differently (0)
 
 Data: data/raw/cedict (CC-CEDICT, CC BY-SA 4.0, MDBG), data/raw/jieba (dict.txt, idf.txt; MIT),
-data/raw/complete-hsk-vocabulary (MIT), all fetched by `make data`. pypinyin (requirements.txt) for the default reading
+data/raw/complete-hsk-vocabulary (MIT), data/raw/shujia/wikt.txt (English Wiktionary via kaikki.org, CC BY-SA 4.0;
+Shūjià's file at a pinned commit, checked by SHA-256), all fetched by `make data`. pypinyin (requirements.txt) for the default reading
 of words HSK does not list; without it, CC-CEDICT's order.
 """
 import itertools
@@ -58,6 +69,7 @@ CEDICT = os.environ.get('CEDICT') or os.path.join(ROOT, 'data/raw/cedict/package
 JIEBA = os.path.join(ROOT, 'data/raw/jieba/dict.txt')
 IDF = os.path.join(ROOT, 'data/raw/jieba/idf.txt')
 HSK = os.path.join(ROOT, 'data/raw/complete-hsk-vocabulary/complete.min.json')
+WIKT = os.environ.get('WIKT') or os.path.join(ROOT, 'data/raw/shujia/wikt.txt')
 HAN_CLASS = '㐀-鿿豈-﫿\U00020000-\U0003134f'   # same class as ZH_RUN in the app
 HAN = re.compile(f'[{HAN_CLASS}]')
 RUN = re.compile(f'([{HAN_CLASS}]+)')
@@ -67,6 +79,14 @@ SENSES = 6        # readings kept per word
 CL = ('CL:',)     # CC-CEDICT English items left out (measure words)
 MINOR = re.compile(r'archaic|obsolete|^old variant of|^variant of|^used in |radical|^see |Japanese variant|\(old\)|'
                    r'^\(dialect\)|^\(Cantonese\)|^surname |^\(Tw\)', re.I)
+# a sense that only points to another word (CC-CEDICT and Shūjià's Wiktionary file write the target as trad|simp[pinyin]):
+# the sheet shows the target's senses under it, and the target is tappable (Shūjià's REF_RE)
+REF = re.compile(r'^(?:(?:old |Japanese |erhua |archaic |ancient |a )?variant of|see(?: also)?|same as|also written|used in|'
+                 r'abbr\. for|abbr\. of|contraction of|equivalent to)\s+([^\s\[\],;|]+)(?:\|([^\s\[\],;]+))?\[([^\]]+)\]', re.I)
+# a Wiktionary sense that does not make a modern word of the text (Shūjià: such words read literally, by their parts)
+WK_OLD = re.compile(r'^\((?:[^)]*\b)?(?:literary|archaic|obsolete|dialect(?:al)?|Classical Chinese|Classical|historical|'
+                    r'rare|slang|Internet slang|vulgar|derogatory|regional|Hong Kong|HK|Singapore|Malaysia)\b', re.I)
+NUM_HEAD = set('一二三四五六七八九十兩两幾几半每')
 # Taiwan / old variant characters -> the forms CC-CEDICT and jieba use (besides CC-CEDICT's own pairs)
 VARIANT_FORMS = {'裏': '裡里', '峯': '峰', '牀': '床', '綫': '線线', '麪': '麵面', '衆': '眾众', '爲': '為为', '僞': '偽伪',
                  '眞': '真', '敎': '教', '値': '值', '着': '著着', '著': '着著', '啓': '啟启', '敍': '敘叙', '溼': '濕湿',
@@ -145,6 +165,8 @@ def rule(c, words, j):
     prev = words[j - 1] if j else ''
     nxt = words[j + 1] if j + 1 < len(words) else ''
     p1, n1 = prev[-1:], nxt[:1]
+    if c == '只' and p1 and p1 in NUM:          # 兩只手, 這只: the measure word (Shūjià's CTX_READ)
+        return 'zhi1'
     if c == '多少':   # 數量的多少: amount
         return 'duo1 shao3' if prev == '的' or nxt in ('不', '有', '而') else None
     if c == '得':
@@ -376,6 +398,21 @@ class Model:
             for e in json.load(open(HSK, encoding='utf-8')):
                 for f in e['f']:
                     self.hsk.setdefault(f['t'], f['i']['n'])
+        # Shūjià's Wiktionary file: Chinese words of English Wiktionary that CC-CEDICT lacks (CC BY-SA 4.0), in
+        # CC-CEDICT's line format, pinyin checked character by character there (tools/build_wikt.py of Shūjià)
+        self.wk, self.wsimp = {}, {}
+        if os.path.exists(WIKT):
+            for line in open(WIKT, encoding='utf-8'):
+                if line.startswith('#') or not line.strip():
+                    continue
+                x = line.rstrip('\n').split('\t')
+                if len(x) < 4:
+                    continue
+                t, sp, p, d = x[:4]
+                if not all(HAN.match(c) for c in t) or len(t) > MAXN:
+                    continue
+                self.wk.setdefault(t, []).append([p, [g for g in d.split('/') if g and not g.startswith(CL)]])
+                self.wsimp.setdefault(sp, []).append(t)
         self.QT = round(SCALE * math.log(self.total))
         self._score, self._entry, self._main, self._rd, self._parts = {}, {}, None, {}, {}
         try:
@@ -397,8 +434,9 @@ class Model:
             fs = self.forms(w)
             f, sw = max(((self.freq.get(x, 0), x) for x in fs), key=lambda y: y[0])
             ck = self.cedict_key(w)
-            if not ck and len(w) > 1:
-                f = 0                          # a word is a word the sheet can show: CC-CEDICT's
+            if not ck and len(w) > 1 and not (f and self.wikt_word(w)):
+                f = 0                          # a word is a word the sheet can show: CC-CEDICT's, or a common word
+                                               # (jieba has it) Wiktionary explains as a modern word (wikt_word)
             elif not f:
                 if ck and len(w) > 1:
                     f, sw = max(((self.idf.get(x, 0), x) for x in fs), key=lambda y: y[0])
@@ -452,25 +490,86 @@ class Model:
                 return t
         return None
 
+    def wikt_key(self, w):
+        """the Wiktionary headword for a written word (CC-CEDICT lacks it): itself, or one with the same simplified form"""
+        if w in self.wk:
+            return w
+        for x in self.forms(w):
+            if x in self.wk:
+                return x
+            for t in self.wsimp.get(x, []):
+                return t
+        return None
+
+    def ref_target(self, g, p=None):
+        """(word, [English]) a sense like "variant of 什麼|什么[shen2 me5]" points to: a CC-CEDICT word, its senses of
+        that reading (or of any reading), never another bare cross-reference; None when it leads nowhere"""
+        m = REF.match(g)
+        if not m:
+            return None
+        for t in (m.group(1), m.group(2)):
+            k = t and (t if t in self.ced else self.cedict_key(t))
+            if not k:
+                continue
+            es = [[q, [x for x in e if not x.startswith(CL)]] for q, e in self.ced[k]]
+            es = [e for e in es if e[1] and not all(REF.match(x) for x in e[1])]
+            same = [e for e in es if norm_num(e[0]) == norm_num(m.group(3))]
+            pool = same or es
+            if pool:
+                return k, [x for e in pool for x in e[1]][:6]
+        return None
+
+    def wikt_word(self, w):
+        """a Wiktionary word that counts as a word of the text: some sense is a modern common one (not a name, not only
+        literary / archaic / dialect / slang, not an exclamation or wish); a bare cross-reference counts when it leads
+        to a CC-CEDICT word (甚麼 → 什麼); a number + measure word (一本, 一刀) keeps its literal parts"""
+        k = self.wikt_key(w)
+        if not k or (len(w) == 2 and w[0] in NUM_HEAD):
+            return False
+        for p, en in self.wk[k]:
+            if p[:1].isupper():
+                continue
+            for g in en:
+                if REF.match(g):
+                    if self.ref_target(g, p):
+                        return True
+                elif not WK_OLD.match(g) and not g.rstrip().endswith('!'):   # 身體健康 'may you…!': a wish
+                    return True
+        return False
+
     def readings(self, w):
-        """[[numbered, [English]]] for a CC-CEDICT word, one line per reading, "variant of" entries resolved"""
+        """[[numbered, [English], source]] for a CC-CEDICT word or a Wiktionary one (source 'w'), one line per
+        reading; cross-references ("variant of X", "see X", "used in X") followed: X's senses after them"""
         if w in self._rd:
             return self._rd[w]
         k = self.cedict_key(w)
+        src = ''
+        rows = self.ced[k] if k else []
+        if not rows and len(w) > 1 and self.wikt_word(w):
+            rows, src = self.wk[self.wikt_key(w)], 'w'
+            rows = [r for r in rows if not r[0][:1].isupper()] or rows
         lines = {}
-        for p, en in (self.ced[k] if k else []):
+        for p, en in rows:
             en2 = [g for g in en if not g.startswith(CL)]
-            if en2 and all(re.match(r'(old )?variant of ', g) for g in en2):   # 過份 'variant of 過分': show 過分's senses
-                m = re.match(r'(?:old )?variant of ([^|\[\s,;]+)', en2[0])
-                tgt = m and self.ced.get(m.group(1))
+            # the senses that decide minor or not (the order of the readings): its own, plus, as before Wiktionary
+            # and the wider REF, the same reading of a word "variant of X" names directly (與 yú → 歟)
+            own = list(en2)
+            m = en2 and all(re.match(r'(old )?variant of ', g) for g in en2) and \
+                re.match(r'(?:old )?variant of ([^|\[\s,;]+)', en2[0])
+            if m and m.group(1) in self.ced:
+                own += [g for q, e2 in self.ced[m.group(1)] if norm_num(q) == norm_num(p) for g in e2
+                        if not g.startswith(CL)][:6]
+            if en2 and all(REF.match(g) for g in en2):   # 過份 'variant of 過分': show 過分's senses
+                tgt = self.ref_target(en2[0], p)
                 if tgt:
-                    en2 = en2 + [g for q, e2 in tgt if norm_num(q) == norm_num(p) for g in e2 if not g.startswith(CL)][:6]
+                    en2 = en2 + [g for g in tgt[1] if g not in en2]
             q = norm_num(p)
             if q in lines:   # the same reading twice (a surname entry and a word): one line, lower case first
                 a = lines[q]
-                lines[q] = [p, en2 + a[1]] if a[0][:1].isupper() and not p[:1].isupper() else [a[0], a[1] + en2]
+                lines[q] = [p, en2 + a[1], src, own + a[3]] if a[0][:1].isupper() and not p[:1].isupper() \
+                    else [a[0], a[1] + en2, src, a[3] + own]
             else:
-                lines[q] = [p, en2]
+                lines[q] = [p, en2, src, own]
         self._rd[w] = list(lines.values())
         return self._rd[w]
 
@@ -495,8 +594,8 @@ class Model:
 
     def default_reading(self, w, rs):
         """index of the reading the sheet opens with when the sentence does not decide (a pure function of the word)"""
-        nums = [norm_num(p) for p, _ in rs]
-        minor = lambda i: all(MINOR.search(g) for g in rs[i][1]) if rs[i][1] else True
+        nums = [norm_num(r[0]) for r in rs]
+        minor = lambda i: all(MINOR.search(g) or (rs[i][2] and WK_OLD.match(g)) for g in rs[i][3]) if rs[i][3] else True
         name = lambda i: rs[i][0][:1].isupper()
         want = [SINGLE.get(w), WORD_PY.get(w)]
         if len(w) == 1:
@@ -509,7 +608,7 @@ class Model:
         for x in want:
             if x and x in nums and not name(nums.index(x)):
                 return nums.index(x)
-        return sorted(range(len(rs)), key=lambda i: (name(i), minor(i), -len(rs[i][1]), not nums[i].endswith('5')))[0]
+        return sorted(range(len(rs)), key=lambda i: (name(i), minor(i), -len(rs[i][3]), not nums[i].endswith('5')))[0]
 
     def entry(self, w):
         """(score, lines [[marks, English]], numbered readings) for a written word"""
@@ -520,14 +619,40 @@ class Model:
             rs = self.readings(w)
             if rs:
                 d = self.default_reading(w, rs)
-                minor = lambda i: all(MINOR.search(g) for g in rs[i][1]) if rs[i][1] else True
+                minor = lambda i: all(MINOR.search(g) for g in rs[i][3]) if rs[i][3] else True
                 order = [d] + sorted((i for i in range(len(rs)) if i != d), key=lambda i: (rs[i][0][:1].isupper(), minor(i)))
                 order = order[:SENSES]
-                r = (q, [[marks(rs[i][0]), '; '.join(rs[i][1])] for i in order], [norm_num(rs[i][0]) for i in order])
+                r = (q, [[marks(rs[i][0]), '; '.join(rs[i][1])] + ([rs[i][2]] if rs[i][2] else []) for i in order],
+                     [norm_num(rs[i][0]) for i in order])
+                lit = rs[0][2] == 'w' and not REF.match(rs[0][1][0] if rs[0][1] else '') and self.literal(w)
+                if lit:                        # last: never a reading the sentence picks (read_words: single characters)
+                    r[1].append(lit)
             else:
                 r = (q, [], [])
             self._entry[w] = r
         return r
+
+    def literal(self, w):
+        """a Wiktionary word's literal sense, by its parts (CC-CEDICT words, the fewest; never the word itself):
+        [marks, "literally: 多 many + 指 finger", 'l'], or None. Shūjià gives it too: a Wiktionary word can be meant
+        literally in the text (多指 'polydactyly' in 多指…, 手扶 in 兩手扶地, 常會)"""
+        def known(x):
+            if x == w or (len(x) > 1 and not self.cedict_key(x)):
+                return None
+            s = self.score(x)
+            return s[0] if s else None
+        parts = self.cut_run(list(w), known)
+        if len(parts) < 2:
+            return None
+        ps, gl = [], []
+        for x in parts:
+            e = self.entry(x) if self.cedict_key(x) else None
+            if not e or not e[1]:
+                return None
+            ps.append(e[1][0][0])
+            g = re.sub(r'\s*\([^)]*\)\s*', ' ', e[1][0][1]).strip()   # its first senses, without notes
+            gl.append(f"{x} {'; '.join(y.strip() for y in g.split(';')[:2] if y.strip())}")
+        return [' '.join(ps), 'literally: ' + ' + '.join(gl), 'l']
 
     def tappable(self, w):
         return bool(self.entry(w)[1])
@@ -624,6 +749,11 @@ class Lexicon:
         n, x = 0, []
         for t in analyse(text):
             if isinstance(t, list):
+                for line in M.entry(t[0])[1]:   # a word a sense points to ("variant of 什麼"): tappable in the sheet
+                    for m in re.finditer(r'(?:^|; )(?=\S)', line[1]):
+                        tg = M.ref_target(line[1][m.end():])
+                        if tg and M.tappable(tg[0]):
+                            self.words.add(tg[0])
                 if t[1]:
                     x.append(f'{_b36(n)}.{_b36(t[1])}')
                 n += 1
@@ -641,7 +771,7 @@ class Lexicon:
             if w in skip:
                 continue
             q, lines, _ = model().entry(w)
-            out[w] = f'{q}|' + '\n'.join(p + '\t' + en for p, en in lines)
+            out[w] = f'{q}|' + '\n'.join('\t'.join(y) for y in lines)   # pinyin, English[, 'w': Wiktionary]
         return out
 
     def exceptions(self):

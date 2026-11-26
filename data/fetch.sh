@@ -45,3 +45,15 @@ for f in dict.txt:7197c3211ddd98962b036cdf40324d1ea2bfaa12bd028e68faa70111a88e12
   fi
 done
 echo "ok  jieba @ $(echo $JIEBA | cut -c1-7)"
+
+# Shūjià's Wiktionary file (tbrapor-arch/shujia data/wikt.txt at a pinned commit; CC BY-SA 4.0, from English
+# Wiktionary via kaikki.org): Chinese words CC-CEDICT lacks, pinyin checked character by character, for the
+# 華語 · Mandarin sheet (tools/zh_words.py). Checked against its SHA-256.
+SHUJIA=4ca67f1a866cc667e40d17618303322cd233bb7b
+WIKT_SHA=fad5ed42ec61123e8325a448f7ec4e0db0ea564f7f07a30aa49040a0923da3ca
+mkdir -p raw/shujia
+if [ ! -f raw/shujia/wikt.txt ] || ! echo "$WIKT_SHA  raw/shujia/wikt.txt" | sha256sum -c --quiet - 2>/dev/null; then
+  curl -sSfL -o raw/shujia/wikt.txt "https://raw.githubusercontent.com/tbrapor-arch/shujia/$SHUJIA/data/wikt.txt"
+  echo "$WIKT_SHA  raw/shujia/wikt.txt" | sha256sum -c --quiet -
+fi
+echo "ok  shujia wikt.txt @ $(echo $SHUJIA | cut -c1-7)"
