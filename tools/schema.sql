@@ -20,7 +20,7 @@ CREATE TABLE entry(
   freq_rank INT,
   mandarin_best TEXT,     -- most HSK-relevant Mandarin equivalent
   hsk_old INT, hsk_new INT,
-  cognate TEXT,           -- same | partial | different | n/a (Hàn-jī vs Mandarin equivalent)
+  cognate TEXT,           -- same | same-chars-diff-use (possible false friend) | partial | different | n/a (Hàn-jī vs Mandarin equivalent)
   core INT                -- 1 if in core learner list
 );
 CREATE INDEX entry_tkey ON entry(tkey);
