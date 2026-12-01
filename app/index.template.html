@@ -213,7 +213,8 @@ ruby.tok.var rt .rw, span.tok.var { text-decoration: underline dotted var(--cora
 .seg button[aria-pressed="true"] { background: var(--bg); color: var(--text); box-shadow: var(--shadow); }
 .toggle { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; color: var(--sub); }
 .toggle input { accent-color: var(--brand); width: 1.05rem; height: 1.05rem; }
-.legend { display: flex; gap: .8rem; font-size: .78rem; color: var(--sub); flex-wrap: wrap; }
+.legend { display: none; }
+:root[data-cogul] .legend { display: flex; gap: .8rem; font-size: .78rem; color: var(--sub); flex-wrap: wrap; }
 .legend .k-to { border-bottom: 2.5px solid var(--brand); }
 .legend .k-ff { border-bottom: 2.5px dotted var(--coral); }
 .setting { color: var(--sub); }
@@ -232,8 +233,9 @@ ruby.tok rt { font-family: var(--f-rom); font-size: .48em; font-weight: 600; col
 .mode-han ruby.tok rt { display: none; }
 span.tok { cursor: pointer; border-radius: 4px; }
 .tok:hover, .tok.sel { background: var(--brand-soft); }
-.tok.c-to { text-decoration: underline solid var(--brand) 2.5px; text-underline-offset: .3em; }
-.tok.c-ff { text-decoration: underline dotted var(--coral) 2.5px; text-underline-offset: .3em; }
+/* underlines for Taigi-only words and false friends: off unless Settings › Underline sets <html data-cogul> */
+:root[data-cogul] .tok.c-to { text-decoration: underline solid var(--brand) 2.5px; text-underline-offset: .3em; }
+:root[data-cogul] .tok.c-ff { text-decoration: underline dotted var(--coral) 2.5px; text-underline-offset: .3em; }
 .punct { color: var(--sub); }
 .under { display: flex; gap: .4rem .8rem; flex-wrap: wrap; align-items: center; }
 .under.recap { margin: .6rem 0 0; }
@@ -592,6 +594,7 @@ const prefs = Object.assign({ mode: 'both', spoken: false, en: false, skin: 'not
 prefs.pick = prefs.pick || {};
 function applySkin() {
   const r = document.documentElement; if (prefs.skin === 'rose') r.dataset.skin = 'rose'; else delete r.dataset.skin; if (prefs.night) r.dataset.night = ''; else delete r.dataset.night;
+  if (prefs.cogul === true) r.dataset.cogul = ''; else delete r.dataset.cogul;   // underline Taigi-only words and false friends (off by default)
   // installed app: the phone's status bar takes the page colour
   const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = getComputedStyle(r).getPropertyValue('--bg').trim() || '#FCFCF8';
 }
@@ -2024,6 +2027,7 @@ function showSettings() {
     <div class="card raised setgrid">
       <span class="lab">Look</span>${opt('skin', prefs.skin, [['notebook', 'Notebook'], ['rose', 'Rose']])}
       <span class="lab">Night mode</span>${opt('night', prefs.night ? 'on' : 'off', [['off', 'Off'], ['on', 'On']])}
+      <span class="lab">Underline Taigi-only words &amp; false friends</span>${opt('cogul', prefs.cogul === true ? 'on' : 'off', [['off', 'Off'], ['on', 'On']])}
       <span class="lab">Accent</span>${opt('accent', prefs.accent, ACCENTS)}
       <span class="lab">Review audio</span>${opt('autoplay', prefs.autoplay === false ? 'off' : 'on', [['on', 'Play on answer'], ['off', 'Silent']])}
     </div>
@@ -2088,7 +2092,7 @@ function showSettings() {
   };
   $$('[data-set]', m).forEach(b => b.onclick = () => {
     const k = b.dataset.set, v = b.dataset.val;
-    if (k === 'night') prefs.night = v === 'on'; else if (k === 'autoplay') prefs.autoplay = v === 'on'; else prefs[k] = v;
+    if (k === 'night') prefs.night = v === 'on'; else if (k === 'cogul') prefs.cogul = v === 'on'; else if (k === 'autoplay') prefs.autoplay = v === 'on'; else prefs[k] = v;
     store.set('prefs', prefs); applySkin(); showSettings();
   });
 }
