@@ -11,6 +11,7 @@ data:
 	sh data/fetch.sh
 
 db: data
+	$(PY) tools/fetch_audio.py --table
 	mkdir -p $(OUT)
 	$(PY) tools/build_db.py $(RAW) $(OUT)/taigi.db
 	$(PY) tools/freq_align.py $(RAW) $(OUT)/taigi.db

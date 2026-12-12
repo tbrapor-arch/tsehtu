@@ -2092,7 +2092,15 @@ function showSettings() {
   $('#imp-file', m).onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
     try {
-      mergeProgress(JSON.parse(await f.text()));
+      const data = JSON.parse(await f.text());
+      // Legacy Cantonese exports also used 'tshehtu'. Never merge a pyue file.
+      if (/^pyue-progress-/i.test(f.name)) throw new Error('Cantonese backup');
+      if (data?.app === 'tshehtu' && !('marks' in data) &&
+          !confirm('This older backup has a shared identifier. Confirm it came from Taigi before importing.')) {
+        e.target.value = '';
+        return;
+      }
+      mergeProgress(data);
       toast('Progress loaded'); showSettings();
     } catch (err) { toast('Could not read this file'); }
   };
