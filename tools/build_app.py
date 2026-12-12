@@ -423,6 +423,13 @@ data = {'podcast': show, 'video': video, 'music': music, 'tones': tone_drill.bui
 REC = os.path.join(ROOT, 'course/audio/lessons')
 REC_META = os.path.join(ROOT, 'course/audio/recordings.yaml')
 rec_meta = yaml.safe_load(open(REC_META, encoding='utf-8')) if os.path.exists(REC_META) else {}
+# Reuse a complete MOE example only when both the text and the reading match.
+# A recording made specifically for the course always takes precedence.
+examples = {}
+for card in dictionary.values():
+    ex = card.get('example') or {}
+    if ex.get('audio') and ex.get('hanji') and ex.get('tailo'):
+        examples[(ex['hanji'], ex['tailo'].casefold())] = ex['audio']
 n_rec = 0
 for L in lessons:
     for ln in L['lines']:
@@ -432,6 +439,10 @@ for L in lessons:
             sp = rec_meta.get('voice') or (rec_meta.get('clips') or {}).get(cid, {}).get('speaker')
             if sp:
                 ln['voice'] = sp
+            n_rec += 1
+        elif audio := examples.get((ln['hanji'], ln['tailo'].casefold())):
+            ln['audio'] = audio
+            ln['voice'] = 'MOE dictionary'
             n_rec += 1
 data['recorded'] = n_rec
 # ---- Mandarin (華語) words: every Mandarin text the app shows is tappable (zhLine() in the template). One table of the
