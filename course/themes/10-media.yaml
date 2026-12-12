@@ -159,7 +159,6 @@ sections:
     tailo: tshiau-tshuē
     en: search (online)
     zh: 搜尋
-    source: itaigi
   text:
   - hanji: 這个網站愛先註冊，才會使登入。
     tailo: Tsit ê bāng-tsām ài sing tsù-tsheh, tsiah ē-sái ting-ji̍p.
@@ -253,7 +252,6 @@ sections:
     tailo: kûn-tsoo
     en: (chat) group
     zh: 群組
-    source: itaigi
   - hanji: 留話
     tailo: lâu-uē
     en: leave a message
