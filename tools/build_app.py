@@ -481,6 +481,11 @@ if _zbad:
 json.dump({'qt': data['zhqt'], 'words': data['zh'], 'x': data['zhx'], 'texts': zh_texts},
           open(os.path.join(ROOT, 'data/build/zh-words.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 tpl = open(os.path.join(ROOT, 'app/index.template.html'), encoding='utf-8').read()
+# Keep the release self-contained. No remote script or runtime fetch.
+core = open(os.path.join(ROOT, 'app/src/sinitic-core.js'), encoding='utf-8').read()
+if tpl.count('/*__SINITIC_CORE__*/') != 1:
+    raise ValueError('Missing or duplicated Sinitic core marker')
+tpl = tpl.replace('/*__SINITIC_CORE__*/', core)
 tpl = tpl.replace('/*__FONTS__*/', tailo_font_css() + '\n' + ext_font_css(json.dumps(data, ensure_ascii=False)))
 # the data goes into <script type="application/json">: every '<' is escaped (still valid JSON, the same string once
 # parsed) so no '</script' or '<!--' in the text can end or confuse the block
