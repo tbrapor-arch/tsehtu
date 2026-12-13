@@ -486,11 +486,25 @@ core = open(os.path.join(ROOT, 'app/src/sinitic-core.js'), encoding='utf-8').rea
 if tpl.count('/*__SINITIC_CORE__*/') != 1:
     raise ValueError('Missing or duplicated Sinitic core marker')
 tpl = tpl.replace('/*__SINITIC_CORE__*/', core)
+modules = '\n'.join(open(os.path.join(ROOT, 'app/src', name), encoding='utf-8').read()
+                    for name in ('reader-data.js', 'course-search.js'))
+if tpl.count('/*__READER_MODULES__*/') != 1:
+    raise ValueError('Missing or duplicated reader module marker')
+tpl = tpl.replace('/*__READER_MODULES__*/', modules)
 tpl = tpl.replace('/*__FONTS__*/', tailo_font_css() + '\n' + ext_font_css(json.dumps(data, ensure_ascii=False)))
 # the data goes into <script type="application/json">: every '<' is escaped (still valid JSON, the same string once
 # parsed) so no '</script' or '<!--' in the text can end or confuse the block
-payload = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
+# Independent inert JSON blocks. Escape every '<' to keep script boundaries intact.
+def reader_json(value):
+    return json.dumps(value, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+
+
+course = dict(data)
+lexicon = course.pop('dict')
+payload = reader_json(course)
+dictionary_json = reader_json(lexicon)
 os.makedirs(os.path.join(ROOT, 'app/dist'), exist_ok=True)
+tpl = tpl.replace('/*__LEXICON__*/null', dictionary_json)
 out = os.path.join(ROOT, 'app/dist/index.html')
 open(out, 'w', encoding='utf-8').write(unicodedata.normalize('NFC', tpl.replace('/*__DATA__*/null', payload)))
 # recording page for native speakers (app/dist/record.html): the dialogue lines only
