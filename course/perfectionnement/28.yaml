@@ -34,10 +34,12 @@ dialogue:
   - {n: 28, speaker: Hūi-hūi, hanji: "今年冬節，阿勇叔不止加一歲，閣加一个牽手！", tailo: "Kin-nî tang-tseh, A-ióng-tsik put-tsí ke tsi̍t huè, koh ke tsi̍t ê khan-tshiú!", en: "Wow! This solstice Uncle A-ióng hasn't just got a year older, he's got himself a wife too!"}
 notes:
   - {ref: 1, topic: vocab, text: "The solstice recipe (進修 26): 例, 挲, 圓仔, 材料, 秫米, 烏糖, 薑母, 色素."}
-  - {ref: 3, topic: vocab, text: "衝碰 (進修 22) is from the diary, 照步來 (進修 24) from the race; 碗公, 挼, 澹, 黏黐黐 and 焦 from the recipe."}
+  - {ref: 2, topic: vocab, text: "碗公 uánn-kong = large bowl. 挼 juê = knead the dough (進修 26)."}
+  - {ref: 3, topic: vocab, text: "傷澹 siunn tâm = too wet. 黏黐黐 liâm-thi-thi describes how sticky the dough feels (進修 26)."}
+  - {ref: 4, topic: vocab, text: "傷焦 siunn ta = too dry. 莫衝碰 'don’t rush' recalls the diary (進修 22). 照步來 'take it step by step' comes from the race (進修 24)."}
   - {ref: 6, topic: vocab, text: "The race (進修 24): 起步, 拚勢, 公里, 跤後肚, 糾筋, 食緊挵破碗, 終點, 獎牌, 加油, 嚨喉. 走標 and 道理: 進修 23 and 10."}
-  - {ref: 13, topic: vocab, text: "A-ióng's diary (進修 22): 校長, 嚴肅, 坦白, 博士, 印象, 謙虛, 體貼, 誤會, 表小妹, 踅街, 食醋. 顛倒 'on the contrary' is from 進修 17."}
   - {ref: 11, topic: vocab, text: "The fables (進修 23): 兔仔, 驕傲, 早慢, 恥笑, 謙虛."}
+  - {ref: 13, topic: vocab, text: "A-ióng's diary (進修 22): 校長, 嚴肅, 坦白, 博士, 印象, 體貼, 誤會, 表小妹, 踅街, 食醋. 顛倒 'on the contrary' is from 進修 17."}
   - {ref: 14, topic: vocab, text: "Cooking (進修 26): 鼎, 浮, 撈, 爛, 有大有細, 扁扁, 拜公媽."}
   - {ref: 18, topic: vocab, text: "The news (進修 25): 罩霧, 鐵枝路, 延遲, 市場, 起價, 價錢, 增加, 倍, 鸚哥, 失蹤, 主人, 腹肚枵."}
   - {ref: 21, topic: vocab, text: "The debate (進修 27): 辯論, 題目, 城市, 草地, 主張, 平手, 認同, 結論, 鄉里, 既然, 不止."}
