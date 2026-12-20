@@ -5,7 +5,7 @@ setting: "A-bîng's cousin is getting married. A wedding card arrives."
 dialogue:
   - {n: 1, speaker: A-bîng, hanji: "阮表兄欲結婚矣，這是伊寄來的喜帖。", tailo: "Guán piáu-hiann beh kiat-hun--ah, tse sī i kià--lâi ê hí-thiap.", en: "My cousin is getting married. This is the invitation he sent."}
   - {n: 2, speaker: Sam, hanji: "恭喜！新娘是啥人？", tailo: "Kiong-hí! Sin-niû sī siánn-lâng?", en: "Congratulations! Who's the bride?"}
-  - {n: 3, speaker: A-bîng, hanji: "𪜶公司的同事，兩人鬥陣三年矣。", tailo: "In kong-si ê tông-sū, nn̄g lâng tàu-tīn sann nî--ah.", en: "A colleague from his company. They've been together three years."}
+  - {n: 3, speaker: A-bîng, hanji: "𪜶公司的同事，兩人鬥陣三年矣。", tailo: "In kong-si ê tông-sū, nn̄g lâng tàu-tīn sann nî--ah.", en: "One of his colleagues. They've been together for three years."}
   - {n: 4, speaker: A-bîng, hanji: "𪜶欲佇庄跤辦桌，請兩百个人客。", tailo: "In beh tī tsng-kha pān-toh, tshiánn nn̄g-pah ê lâng-kheh.", en: "They're holding a banquet in the countryside and inviting two hundred guests."}
   - {n: 5, speaker: Sam, hanji: "兩百个！遐爾鬧熱。我嘛會使去食桌無？", tailo: "Nn̄g-pah ê! Hiah-nī lāu-jia̍t. Guá mā ē-sái khì tsia̍h-toh--bô?", en: "Two hundred! So lively. Can I come to the banquet too?"}
   - {n: 6, speaker: A-bîng, hanji: "當然會使。毋過愛包紅包，這是禮數。", tailo: "Tong-jiân ē-sái. M̄-koh ài pau âng-pau, tse sī lé-sòo.", en: "Of course. But you have to give a red envelope; it's the custom."}

@@ -22,12 +22,12 @@ dialogue:
   speaker: Sam
   hanji: 猶未。我欲食便當。
   tailo: Iáu-buē. Guá beh tsia̍h piān-tong.
-  en: Not yet. I'm going to eat my lunch box.
+  en: Not yet. I'm going to have a boxed lunch.
 - n: 4
   speaker: A-bîng
   hanji: 這个便當誠好食，你食看覓。
   tailo: Tsit ê piān-tong tsiânn hó-tsia̍h, lí tsia̍h khuànn-māi.
-  en: This lunch box is really good, try it.
+  en: This boxed lunch is delicious. Try some.
 - n: 5
   speaker: Sam
   hanji: 真正袂䆀！幾箍？
@@ -37,7 +37,7 @@ dialogue:
   speaker: A-bîng
   hanji: 八十箍。毋免啦，我請你。
   tailo: Peh-tsa̍p khoo. M̄-bián--lah, guá tshiánn lí.
-  en: Eighty. Never mind, it's on me.
+  en: Eighty dollars. Don't worry, it's on me.
 notes:
 - ref: 1
   topic: grammar
@@ -112,7 +112,7 @@ exercises:
     hanji: 猶___。我欲食便當。
     answer: buē
     answer_hanji: 未
-    en: Not yet. I'm going to eat my lunch box.
+    en: Not yet. I'm going to have a boxed lunch.
   - tailo: "Tsit ê piān-tong ___, m̄-koh siunn kuì--ah."
     hanji: "這个便當___，毋過傷貴矣。"
     answer: "bē-bái"

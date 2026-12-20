@@ -3,7 +3,7 @@ title: {en: "Shopping online", tailo: "Tī bāng-lōo bé mi̍h-kiānn", hanji: 
 review: false
 setting: "Sam opens a parcel. A-hun is watching."
 dialogue:
-  - {n: 1, speaker: A-hun, hanji: "這个包裹是啥物？", tailo: "Tsit ê pau-kó sī siánn-mih?", en: "What's this parcel?"}
+  - {n: 1, speaker: A-hun, hanji: "這个包裹是啥物？", tailo: "Tsit ê pau-kó sī siánn-mih?", en: "What's in this parcel?"}
   - {n: 2, speaker: Sam, hanji: "我佇網路買一雙鞋仔，拍八折，足俗。", tailo: "Guá tī bāng-lōo bé tsi̍t siang ê-á, phah peh tsiat, tsiok sio̍k.", en: "I bought a pair of shoes online, 20% off, really cheap."}
   - {n: 3, speaker: A-hun, hanji: "毋過大細有拄好無？", tailo: "M̄-koh tuā-sè ū tú-hó--bô?", en: "But are they the right size?"}
   - {n: 4, speaker: Sam, hanji: "害矣，傷細，穿袂落去。", tailo: "Hāi--ah, siunn sè, tshīng bē lo̍h-khì.", en: "Oh no, too small. I can't get them on."}

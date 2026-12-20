@@ -10,7 +10,7 @@ dialogue:
   speaker: A-bîng
   hanji: 來，坐。你捌啉烏龍茶無？
   tailo: Lâi, tsē. Lí bat lim oo-liông-tê--bô?
-  en: Come, sit. Have you ever had oolong tea?
+  en: Come and have a seat. Have you ever had oolong tea?
   zh: 來，坐。你喝過烏龍茶嗎？
 - n: 2
   speaker: Sam
@@ -32,7 +32,7 @@ dialogue:
   speaker: A-bîng
   hanji: 袂燒矣，會使啉矣。
   tailo: Bē sio--ah, ē-sái lim--ah.
-  en: It's not hot any more, you can drink it now.
+  en: It's no longer hot. You can drink it now.
 - n: 6
   speaker: Sam
   hanji: 誠好啉！一屑仔都袂苦。

@@ -4,7 +4,7 @@ review: false
 setting: "Dinner at A-má's. She has a proverb for everything. The proverbs are quoted unaltered from the MOE dictionary."
 dialogue:
   - {n: 1, speaker: A-bîng, hanji: "阿媽，我先看一下手機仔……", tailo: "A-má, guá sing khuànn--tsi̍t-ē tshiú-ki-á……", en: "Grandma, let me just check my phone first…"}
-  - {n: 2, speaker: A-má, hanji: "莫看矣！食飯皇帝大。", tailo: "Mài khuànn--ah! Tsia̍h-pn̄g hông-tè tuā.", en: "Stop looking at it! Eating comes first, the emperor of all things."}
+  - {n: 2, speaker: A-má, hanji: "莫看矣！食飯皇帝大。", tailo: "Mài khuànn--ah! Tsia̍h-pn̄g hông-tè tuā.", en: "Put that away! Eating comes first."}
   - {n: 3, speaker: Sam, hanji: "我緊緊食，因為等一下欲出門。", tailo: "Guá kín-kín tsia̍h, in-uī tán--tsi̍t-ē beh tshut-mn̂g.", en: "I'll eat quickly, because I'm going out in a bit."}
   - {n: 4, speaker: A-má, hanji: "慢慢仔食。食緊挵破碗。", tailo: "Bān-bān-á tsia̍h. Tsia̍h-kín lòng-phuà uánn.", en: "Eat slowly. Eat in a hurry and you break the bowl."}
   - {n: 5, speaker: Sam, hanji: "這个菜誠好食，是佗位買的？", tailo: "Tsit ê tshài tsiânn hó-tsia̍h, sī tó-uī bé--ê?", en: "This dish is delicious. Where is it from?"}

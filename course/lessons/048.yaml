@@ -5,7 +5,7 @@ setting: "That evening, A-bîng knocks on A-hun's door with a bag of shaved ice.
 dialogue:
   - {n: 1, speaker: A-bîng, hanji: "小妹，我來共你會失禮。", tailo: "Sió-muē, guá lâi kā lí huē-sit-lé.", en: "Little sister, I've come to apologise."}
   - {n: 2, speaker: A-hun, hanji: "……你閣來創啥？", tailo: "…… Lí koh lâi tshòng siánn?", en: "…What are you here for now?"}
-  - {n: 3, speaker: A-bîng, hanji: "今仔日是我毋著，我承認。我真見笑。", tailo: "Kin-á-ji̍t sī guá m̄-tio̍h, guá sîng-jīn. Guá tsin kiàn-siàu.", en: "Today was my fault, I admit it. I'm really ashamed."}
+  - {n: 3, speaker: A-bîng, hanji: "今仔日是我毋著，我承認。我真見笑。", tailo: "Kin-á-ji̍t sī guá m̄-tio̍h, guá sîng-jīn. Guá tsin kiàn-siàu.", en: "What happened today was my fault. I admit it. I'm really ashamed."}
   - {n: 4, speaker: A-bîng, hanji: "我買你上佮意的檨仔冰，請你原諒我。", tailo: "Guá bé lí siōng kah-ì ê suāinn-á-ping, tshiánn lí guân-liōng guá.", en: "I bought your favourite mango ice. Please forgive me."}
   - {n: 5, speaker: A-hun, hanji: "好，冰提來。毋過你愛保證以後會準時。", tailo: "Hó, ping the̍h--lâi. M̄-koh lí ài pó-tsìng í-āu ē tsún-sî.", en: "Fine, hand over the ice. But you have to promise to be on time from now on."}
   - {n: 6, speaker: A-bîng, hanji: "我保證！我會盡量改。", tailo: "Guá pó-tsìng! Guá ē tsīn-liōng kái.", en: "I promise! I'll do my best to change."}

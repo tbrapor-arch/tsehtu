@@ -3,7 +3,7 @@ title: {en: "The countryside", tailo: "Tsng-kha ê ji̍t-tsí", hanji: "庄跤�
 review: false
 setting: "Sam spends a weekend at A-kong's village. They walk out to the rice fields."
 dialogue:
-  - {n: 1, speaker: A-kong, hanji: "你看，這片攏是阮的田。", tailo: "Lí khuànn, tsit phìnn lóng sī guán ê tshân.", en: "Look, this whole stretch is our land."}
+  - {n: 1, speaker: A-kong, hanji: "你看，這片攏是阮的田。", tailo: "Lí khuànn, tsit phìnn lóng sī guán ê tshân.", en: "Look, all these fields are ours."}
   - {n: 2, speaker: Sam, hanji: "遮爾大！恁攏種啥物？", tailo: "Tsiah-nī tuā! Lín lóng tsìng siánn-mih?", en: "So big! What do you grow?"}
   - {n: 3, speaker: A-kong, hanji: "大部份是稻仔，菜園內底閣有番薯佮青菜。", tailo: "Tuā-pōo-hūn sī tiū-á, tshài-hn̂g lāi-té koh ū han-tsî kah tshenn-tshài.", en: "Mostly rice, and in the vegetable garden there are sweet potatoes and greens."}
   - {n: 4, speaker: A-kong, hanji: "較早攏用水牛犁田，這馬攏用機器矣。", tailo: "Khah-tsá lóng īng tsuí-gû lê-tshân, tsit-má lóng īng ki-khì--ah.", en: "In the old days we ploughed with water buffalo; now it's all machines."}
