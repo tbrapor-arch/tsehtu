@@ -1,0 +1,98 @@
+id: 71
+title: {en: "It's how you say it", tailo: "Kóng-uē ê khuì-kháu", hanji: "講話的氣口"}
+genre: essay
+review: false
+setting: "Hūi-hūi's column in her school magazine. Every Sunday evening she phones her grandfather in the country."
+dialogue:
+  - {n: 1, hanji: "逐禮拜日暗時，我攏會敲電話予阮阿公。", tailo: "Ta̍k lé-pài-ji̍t àm-sî, guá lóng ē khà tiān-uē hōo guán a-kong.", en: "Every Sunday evening I phone my grandfather."}
+  - {n: 2, hanji: "阮的話題四常仝款：天氣、三頓，以及伊的跤頭趺。", tailo: "Guán ê uē-tê sù-siông kāng-khuán: thinn-khì, sann tǹg, í-ki̍p i ê kha-thâu-u.", en: "Our topics are usually the same: the weather, meals, and his knees."}
+  - {n: 3, hanji: "頂個月，伊雄雄講一句：「免閣敲來矣，拍損錢。」講煞，電話就掛掉矣。", tailo: "Tíng kò gue̍h, i hiông-hiông kóng tsi̍t kù: “Bián koh khà--lâi--ah, phah-sńg tsînn.” Kóng suah, tiān-uē tō kuà-tiāu--ah.", en: "Last month he suddenly said: 'You needn't call any more, it's a waste of money.' And with that he hung up."}
+  - {n: 4, hanji: "伊的聲嗽真䆀，氣口敢若咧罵人。彼暗我規暝睏袂去。", tailo: "I ê siann-sàu tsin bái, khuì-kháu kánn-ná teh mē--lâng. Hit àm guá kui mê khùn bē khì.", en: "He sounded cross, as if he was telling me off. I couldn't sleep all that night."}
+  - {n: 5, hanji: "我想：敢是我做毋著啥物？抑是伊無愛佮我講話矣？", tailo: "Guá siūnn: kám sī guá tsò m̄-tio̍h siánn-mih? Ia̍h-sī i bô ài kah guá kóng-uē--ah?", en: "I thought: had I done something wrong? Or didn't he want to talk to me any more?"}
+  - {n: 6, hanji: "我共這件代誌講予阿爸聽，伊煞笑出來：「你誤解矣。」", tailo: "Guá kā tsit kiānn tāi-tsì kóng hōo a-pah thiann, i suah tshiò--tshut-lâi: “Lí gōo-kái--ah.”", en: "I told my father about it, and he burst out laughing: 'You've got it wrong.'"}
+  - {n: 7, hanji: "「恁阿公的意思是：伊真思念你，毋過毋甘你開錢。」", tailo: "“Lín a-kong ê ì-sù sī: i tsin su-liām--lí, m̄-koh m̄-kam lí khai-tsînn.”", en: "'What your grandfather means is: he misses you very much, but hates you spending money.'"}
+  - {n: 8, hanji: "阿爸講，老一輩的人，尤其是查埔人，無慣勢表達家己的感受。", tailo: "A-pah kóng, lāu tsi̍t puè ê lâng, iû-kî sī tsa-poo-lâng, bô kuàn-sì piáu-ta̍t ka-kī ê kám-siū.", en: "Dad says older people, especially men, aren't used to expressing their feelings."}
+  - {n: 9, hanji: "𪜶細漢的時，序大人教𪜶愛忍耐，無教𪜶按怎講「我愛你」。", tailo: "In sè-hàn ê sî, sī-tuā-lâng kà in ài jím-nāi, bô kà in án-tsuánn kóng “guá ài lí”.", en: "When they were small, their parents taught them to put up with things, not how to say 'I love you'."}
+  - {n: 10, hanji: "雖罔喙講無要緊，𪜶的心內煞充滿關心。", tailo: "Sui-bóng tshuì kóng bô-iàu-kín, in ê sim-lāi suah tshiong-buán kuan-sim.", en: "Though they say it doesn't matter, their hearts are full of concern."}
+  - {n: 11, hanji: "仝一句「食飽未」，會當是相借問，或者是「我咧煩惱你」。差別佇氣口。", tailo: "Kāng tsi̍t kù “tsia̍h-pá--buē”, ē-tàng sī sio-tsioh-mn̄g, hi̍k-tsiá sī “guá teh huân-ló--lí”. Tsha-pia̍t tī khuì-kháu.", en: "The same 'Have you eaten?' can be a greeting, or it can be 'I'm worried about you'. The difference is in the tone."}
+  - {n: 12, hanji: "這馬有各種方法會當保持聯絡，人佮人煞無較接近。", tailo: "Tsit-má ū kok-tsióng hong-huat ē-tàng pó-tshî liân-lo̍k, lâng kah lâng suah bô khah tsiap-kīn.", en: "We now have all kinds of ways to keep in touch, and yet people are no closer."}
+  - {n: 13, hanji: "阮定定用手機仔拍字代替講話。字看有，氣口煞無去矣。", tailo: "Guán tiānn-tiānn iōng tshiú-ki-á phah-jī tāi-thè kóng-uē. Jī khuànn ū, khuì-kháu suah bô--khì--ah.", en: "We often type on our phones instead of talking. You can read the words, but the tone is gone."}
+  - {n: 14, hanji: "朋友寫一个「好」，你想講伊歡喜，伊凡勢咧受氣。任何人攏捌按呢想毋著過。", tailo: "Pîng-iú siá tsi̍t ê “hó”, lí siūnn-kóng i huann-hí, i huān-sè teh siū-khì. Jīm-hô lâng lóng bat án-ne siūnn m̄-tio̍h--kuè.", en: "A friend writes 'OK' and you think she's pleased, when perhaps she's angry. Anyone has made that mistake."}
+  - {n: 15, hanji: "我的想法是：人佮人的關係，關鍵毋是話講偌媠，是態度。", tailo: "Guá ê siūnn-huat sī: lâng kah lâng ê kuan-hē, kuan-kiān m̄ sī uē kóng guā suí, sī thāi-tōo.", en: "My view is this: between people, the key isn't how nicely you put things, it's your attitude."}
+  - {n: 16, hanji: "你若無要求對方隨了解你，嘛無想欲控制伊，話就較講會落去。", tailo: "Lí nā bô iau-kiû tuì-hong suî liáu-kái--lí, mā bô siūnn-beh khòng-tsè--i, uē tō khah kóng ē lo̍h--khì.", en: "If you don't demand that the other person understand you at once, and don't try to control them, it's easier to go on talking."}
+  - {n: 17, hanji: "當然，無人有把握逐句話攏聽有，我嘛無彼个能力。", tailo: "Tong-jiân, bô lâng ū pá-ak ta̍k kù uē lóng thiann ū, guá mā bô hit ê lîng-li̍k.", en: "Of course, nobody can be sure of understanding every sentence, and I don't have that ability either."}
+  - {n: 18, hanji: "毋過面對親人的時，咱會當先考慮伊的感受，才應話。", tailo: "M̄-koh bīn-tuì tshin-lâng ê sî, lán ē-tàng sing khó-lī i ê kám-siū, tsiah ìn-uē.", en: "But when we're face to face with family, we can think of their feelings first and only then answer."}
+  - {n: 19, hanji: "後禮拜，我閣敲電話轉去。伊猶是講：「拍損錢啦！」", tailo: "Āu lé-pài, guá koh khà tiān-uē tńg--khì. I iáu-sī kóng: “Phah-sńg tsînn--lah!”", en: "The following week I phoned again. He still said: 'What a waste of money!'"}
+  - {n: 20, hanji: "這擺我應伊：「阿公，我嘛真思念你。」電話彼爿恬恬。", tailo: "Tsit pái guá ìn--i: “A-kong, guá mā tsin su-liām--lí.” Tiān-uē hit pîng tiām-tiām.", en: "This time I answered: 'I miss you too, Grandad.' There was silence at the other end."}
+  - {n: 21, hanji: "除非咧睏，我毋捌聽過伊遮爾恬。", tailo: "Tû-hui teh khùn, guá m̄ bat thiann--kuè i tsiah-nī tiām.", en: "Unless he was asleep, I'd never heard him so quiet."}
+  - {n: 22, hanji: "尾仔伊講：「……後禮拜，愛會記得閣敲。」", tailo: "Bué--á i kóng: “…… Āu lé-pài, ài ē-kì-tit koh khà.”", en: "Finally he said: '… Next week, remember to call again.'"}
+  - {n: 23, hanji: "總講，話袂當全然代替心，毋過氣口會當共心送到位。", tailo: "Tsóng kóng, uē bē-tàng tsuân-jiân tāi-thè sim, m̄-koh khuì-kháu ē-tàng kā sim sàng kàu uī.", en: "In short, words can't entirely take the place of the heart, but the tone can deliver it."}
+notes:
+  - {ref: 2, topic: vocab, text: "話題 uē-tê = topic. 四常 sù-siông = often, usually; ordinary. 以及 í-ki̍p = and, as well as: more formal than 佮, for the last item of a list."}
+  - {ref: 3, topic: vocab, text: "拍損 phah-sńg = waste. 掛掉 kuà-tiāu = hang up."}
+  - {ref: 4, topic: vocab, text: "聲嗽 siann-sàu = tone of voice, usually an unpleasant one. 氣口 khuì-kháu = tone, manner of speaking: neutral, so it can be good or bad."}
+  - {ref: 4, topic: false-friend, text: "氣口 is Mandarin 口氣 with the characters the other way round. It also means 'appetite, taste in food'."}
+  - {ref: 6, topic: vocab, text: "誤解 gōo-kái = misunderstand."}
+  - {ref: 8, topic: vocab, text: "尤其 iû-kî = especially, often followed by 是. 表達 piáu-ta̍t = express. 感受 kám-siū = feelings; to feel."}
+  - {ref: 10, topic: grammar, text: "雖罔 sui-bóng … 煞 … = although …, yet …. The same as 雖然, and a little more literary. 充滿 tshiong-buán = be full of."}
+  - {ref: 11, topic: vocab, text: "或者 hi̍k-tsiá = or, in a statement. In a question, 'or' is 抑是. 差別 tsha-pia̍t = difference."}
+  - {ref: 12, topic: vocab, text: "各種 kok-tsióng = all kinds of. 保持 pó-tshî = keep, maintain. 接近 tsiap-kīn = close; get close to."}
+  - {ref: 13, topic: vocab, text: "代替 tāi-thè = replace, in place of."}
+  - {ref: 14, topic: vocab, text: "任何 jīm-hô = any. 任何人攏… 'anyone at all'."}
+  - {ref: 15, topic: vocab, text: "想法 siūnn-huat = idea, view. 關係 kuan-hē = relationship. 關鍵 kuan-kiān = the key, the crucial point. 態度 thāi-tōo = attitude."}
+  - {ref: 16, topic: vocab, text: "要求 iau-kiû = demand, ask of. 控制 khòng-tsè = control. 講會落去 = be able to go on talking; the opposite is 講袂落去."}
+  - {ref: 17, topic: vocab, text: "有把握 ū pá-ak = be confident, be sure of. 能力 lîng-li̍k = ability."}
+  - {ref: 18, topic: vocab, text: "應話 ìn-uē = answer, reply. 面對 bīn-tuì = face. 考慮 khó-lī = consider; you will also hear khó-lū."}
+  - {ref: 20, topic: vocab, text: "彼爿 hit pîng = the other side, over there."}
+  - {ref: 21, topic: grammar, text: "除非 tû-hui = unless; only if."}
+  - {ref: 23, topic: vocab, text: "總講 tsóng kóng = in short, all in all. 全然 tsuân-jiân = completely."}
+new_words:
+  - {tailo: uē-tê, hanji: 話題, en: "topic"}
+  - {tailo: sù-siông, hanji: 四常, en: "often, usually; ordinary"}
+  - {tailo: í-ki̍p, hanji: 以及, en: "and, as well as"}
+  - {tailo: siann-sàu, hanji: 聲嗽, en: "tone of voice (often unpleasant)"}
+  - {tailo: khuì-kháu, hanji: 氣口, en: "tone, manner of speaking; taste in food"}
+  - {tailo: gōo-kái, hanji: 誤解, en: "misunderstand"}
+  - {tailo: iû-kî, hanji: 尤其, en: "especially"}
+  - {tailo: piáu-ta̍t, hanji: 表達, en: "express"}
+  - {tailo: kám-siū, hanji: 感受, en: "feelings; to feel"}
+  - {tailo: sui-bóng, hanji: 雖罔, en: "although"}
+  - {tailo: tshiong-buán, hanji: 充滿, en: "be full of"}
+  - {tailo: hi̍k-tsiá, hanji: 或者, en: "or"}
+  - {tailo: tsha-pia̍t, hanji: 差別, en: "difference"}
+  - {tailo: kok-tsióng, hanji: 各種, en: "all kinds of"}
+  - {tailo: pó-tshî, hanji: 保持, en: "keep, maintain"}
+  - {tailo: tsiap-kīn, hanji: 接近, en: "close; get close to"}
+  - {tailo: tāi-thè, hanji: 代替, en: "replace, take the place of"}
+  - {tailo: jīm-hô, hanji: 任何, en: "any"}
+  - {tailo: siūnn-huat, hanji: 想法, en: "idea, view"}
+  - {tailo: kuan-hē, hanji: 關係, en: "relationship, connection"}
+  - {tailo: kuan-kiān, hanji: 關鍵, en: "key, crucial point"}
+  - {tailo: thāi-tōo, hanji: 態度, en: "attitude"}
+  - {tailo: iau-kiû, hanji: 要求, en: "demand, ask of"}
+  - {tailo: khòng-tsè, hanji: 控制, en: "control"}
+  - {tailo: pá-ak, hanji: 把握, en: "confidence, certainty"}
+  - {tailo: lîng-li̍k, hanji: 能力, en: "ability"}
+  - {tailo: bīn-tuì, hanji: 面對, en: "face"}
+  - {tailo: khó-lī, hanji: 考慮, en: "consider"}
+  - {tailo: ìn-uē, hanji: 應話, en: "answer, reply"}
+  - {tailo: tû-hui, hanji: 除非, en: "unless; only if"}
+  - {tailo: tsóng kóng, hanji: 總講, en: "in short, all in all"}
+  - {tailo: tsuân-jiân, hanji: 全然, en: "completely"}
+exercises:
+  translate:
+    - {tailo: "I ê siann-sàu tsin bái, khuì-kháu kánn-ná teh mē--lâng.", hanji: "伊的聲嗽真䆀，氣口敢若咧罵人。", en: "He sounded cross, as if he was telling me off."}
+    - {tailo: "Sui-bóng tshuì kóng bô-iàu-kín, in ê sim-lāi suah tshiong-buán kuan-sim.", hanji: "雖罔喙講無要緊，𪜶的心內煞充滿關心。", en: "Though they say it doesn't matter, their hearts are full of concern."}
+    - {tailo: "Tsit-má ū kok-tsióng hong-huat ē-tàng pó-tshî liân-lo̍k, lâng kah lâng suah bô khah tsiap-kīn.", hanji: "這馬有各種方法會當保持聯絡，人佮人煞無較接近。", en: "We now have all kinds of ways to keep in touch, and yet people are no closer."}
+    - {tailo: "Tong-jiân, bô lâng ū pá-ak ta̍k kù uē lóng thiann ū.", hanji: "當然，無人有把握逐句話攏聽有。", en: "Of course, nobody can be sure of understanding every sentence."}
+    - {tailo: "Tû-hui teh khùn, guá m̄ bat thiann--kuè i tsiah-nī tiām.", hanji: "除非咧睏，我毋捌聽過伊遮爾恬。", en: "Unless he was asleep, I'd never heard him so quiet."}
+    - {tailo: "Thâu-ke ê thāi-tōo tsin hó, m̄-koh i iau-kiû ta̍k-ke ta̍k kang lóng ài tsá kàu, iû-kî sī sin lâi ê lâng.", hanji: "頭家的態度真好，毋過伊要求逐家逐工攏愛早到，尤其是新來的人。", en: "The boss has a very good attitude, but she asks everyone to be in early every day, especially the new people."}
+    - {tailo: "Lí nā ū bô-kāng ê siūnn-huat, ē-tàng siá-phue, hi̍k-tsiá ti̍t-tsiap kóng, bián kiann guán gōo-kái lí ê ì-sù.", hanji: "你若有無仝的想法，會當寫批，或者直接講，免驚阮誤解你的意思。", en: "If you have a different view, you can write a letter or say so directly; don't be afraid we'll misunderstand you."}
+  fill:
+    - {tailo: "Guán ê ___ sù-siông kāng-khuán: thinn-khì kah sann tǹg.", hanji: "阮的___四常仝款：天氣佮三頓。", answer: "uē-tê", answer_hanji: "話題", en: "Our topics are usually the same: the weather and meals."}
+    - {tailo: "Lāu tsi̍t puè ê lâng bô kuàn-sì ___ ka-kī ê kám-siū.", hanji: "老一輩的人無慣勢___家己的感受。", answer: "piáu-ta̍t", answer_hanji: "表達", en: "Older people aren't used to expressing their feelings."}
+    - {tailo: "Guán tiānn-tiānn iōng tshiú-ki-á phah-jī ___ kóng-uē.", hanji: "阮定定用手機仔拍字___講話。", answer: "tāi-thè", answer_hanji: "代替", en: "We often type on our phones instead of talking."}
+    - {tailo: "Lâng kah lâng ê ___, kuan-kiān sī thāi-tōo.", hanji: "人佮人的___，關鍵是態度。", answer: "kuan-hē", answer_hanji: "關係", en: "Between people, the key is your attitude."}
+    - {tailo: "Lán ē-tàng sing ___ i ê kám-siū, tsiah ìn-uē.", hanji: "咱會當先___伊的感受，才應話。", answer: "khó-lī", answer_hanji: "考慮", en: "We can think of their feelings first and only then answer."}
+    - {tailo: "Tsit ê khang-khuè siunn khùn-lân, guá bô ___ tsi̍t ê lâng tsò ē hó, lí kám ē-tàng kā guá tàu-sann-kāng?", hanji: "這个工課傷困難，我無___一个人做會好，你敢會當共我鬥相共？", answer: "pá-ak", answer_hanji: "把握", en: "This job is too hard; I'm not sure I can do it alone. Could you help me?"}
+audio: []

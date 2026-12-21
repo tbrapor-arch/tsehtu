@@ -139,7 +139,17 @@ the end of classical Chinese teaching and the punishments for speaking Taigi are
 刑事 is used for 'police detective' (Japanese 刑事 keiji); the MOE gives only the legal sense, as the note says.
 Song lessons naturally carry fewer new words (31 in P32).
 
-## Batch 10 (P64–P70), the last
+## After the story: P71–P72 (22 Dec 2026)
+| # | genre | title | new words | lines |
+|---|---|---|---|---|
+| P71 | essay | 講話的氣口 (Hūi-hūi's column: phone calls with her grandfather, and what a tone of voice says) | 32 | 23 |
+| P72 | story | 半暝的走廊 (Siù-lân tells of the flowerpots that move at night) | 34 | 23 |
+
+The 70 lessons left out many ordinary words of written prose (關係, 尤其, 態度, 想法…). These two stand alone and teach
+them: P71 the abstract words of opinion, P72 the words of narration. Same format and checks as before (lint 0 errors);
+not checked by a native speaker. The next review would be P77; `PTOTAL` in the template is the number of lessons shown.
+
+## Batch 10 (P64–P70), the end of the story
 | # | genre | title | new words | lines |
 |---|---|---|---|---|
 | P64 | letter | 共伊託付予我 (Sam asks Mr N̂g for Siù-lân's hand) | 34 | 23 |

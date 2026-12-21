@@ -794,9 +794,9 @@ function renderTabs(cur) {
 
 // ---------- lessons list
 const TOTAL = 100;
-// Part 2, Perfectionnement (進修): lessons stored with ids 101-170, shown as 進修 1-70; review every 7th; second wave
+// Part 2, Perfectionnement (進修): lessons stored with ids 101-172, shown as 進修 1-72; review every 7th; second wave
 // from P36 redoes P(N-35) (35 = 5 x 7, so a review's wave is triggered by a review)
-const PART2 = 100, PTOTAL = 70;
+const PART2 = 100, PTOTAL = 72;
 // Part 3, Literature (文學): ids 201+, shown as 文學 1, 2…; short literary texts, each teaching ~10 Taigi-only characters; no second wave
 const PART3 = 200;
 const isB = id => id > PART3;
@@ -805,7 +805,7 @@ const lnum = id => isB(id) ? '文' + (id - PART3) : isP(id) ? 'P' + (id - PART2)
 const lname = id => isB(id) ? `文學 ${id - PART3}` : isP(id) ? `進修 ${id - PART2}` : `Lesson ${id}`;
 const waveOff = id => isB(id) ? 100000 : isP(id) ? 35 : 49;
 const GENRES = { dialogue: 'Dialogue', article: 'Article', letter: 'Letter', interview: 'Interview', tale: 'Tale', diary: 'Diary', debate: 'Debate', speech: 'Speech', essay: 'Essay', document: 'Document', song: 'Song', review: 'Review', news: 'News', story: 'Story', play: 'Play' };
-// Part 2 on the lessons home: a notebook-cover card, then a grid of the 70 planned lessons
+// Part 2 on the lessons home: a notebook-cover card, then a grid of the planned lessons
 function partTwo(byId, next) {
   const ids = [...Array(PTOTAL)].map((_, i) => PART2 + i + 1);
   const pdone = ids.filter(id => done.has(id)).length, written = ids.filter(id => byId[id]).length;

@@ -1,0 +1,104 @@
+id: 72
+title: {en: "The corridor at night", tailo: "Puànn-mê ê tsáu-lông", hanji: "半暝的走廊"}
+genre: story
+review: false
+setting: "Told by Siù-lân, a few months after the wedding. She now lives with Sam in his flat, where the residents keep their potted plants in the corridors."
+dialogue:
+  - {n: 1, hanji: "阮蹛的大樓，逐家攏共花坩囥佇走廊。", tailo: "Guán tuà ê tuā-lâu, ta̍k-ke lóng kā hue-khann khǹg tī tsáu-lông.", en: "In our building, everyone keeps their flowerpots in the corridor."}
+  - {n: 2, hanji: "頭起先，無人注意著：遐的花坩逐暝攏會徙位。", tailo: "Thâu-khí-sing, bô lâng tsù-ì--tio̍h: hia-ê hue-khann ta̍k mê lóng ē suá-uī.", en: "At first nobody noticed: every night the pots changed places."}
+  - {n: 3, hanji: "昨昏佇電梯邊仔，今仔日煞佇斡角的窗仔跤。", tailo: "Tsa-hng tī tiān-thui pinn--á, kin-á-ji̍t suah tī uat-kak ê thang-á-kha.", en: "Yesterday they were beside the lift; today they were under the window at the corner."}
+  - {n: 4, hanji: "樓跤的王太太目頭結結，講：「無定著是賊仔！」", tailo: "Lâu-kha ê Ông thài-thài ba̍k-thâu kat-kat, kóng: “Bô-tiānn-tio̍h sī tsha̍t-á!”", en: "Mrs Ông from downstairs frowned and said: 'Maybe it's a thief!'"}
+  - {n: 5, hanji: "Sam真好玄：「賊仔哪會干焦徙花，無偷提物件？」", tailo: "Sam tsin hònn-hiân: “Tsha̍t-á ná ē kan-na suá hue, bô thau-the̍h mi̍h-kiānn?”", en: "Sam was very curious: 'Why would a thief only move flowers and not steal anything?'"}
+  - {n: 6, hanji: "彼暗兩點外，我聽著外口有動靜：有人咧行路，跤步足輕。", tailo: "Hit àm nn̄g tiám guā, guá thiann-tio̍h guā-kháu ū tōng-tsīng: ū lâng teh kiânn-lōo, kha-pōo tsiok khin.", en: "That night, just after two, I heard something stirring outside: someone was walking, very lightly."}
+  - {n: 7, hanji: "我起身，偷偷仔共門拍開。規條走廊恬喌喌。", tailo: "Guá khí-sin, thau-thau-á kā mn̂g phah-khui. Kui tiâu tsáu-lông tiām-tsiuh-tsiuh.", en: "I got up and quietly opened the door. The whole corridor was dead silent."}
+  - {n: 8, hanji: "斡角有一个烏影，手裡毋知捀啥物。我規个人愣去。", tailo: "Uat-kak ū tsi̍t ê oo-iánn, tshiú--lí m̄ tsai phâng siánn-mih. Guá kui ê lâng gāng--khì.", en: "At the corner there was a dark shape, holding something in its hands. I froze."}
+  - {n: 9, hanji: "我躊躇一睏仔，才細聲問：「啥物人？」", tailo: "Guá tiû-tû tsi̍t-khùn-á, tsiah sè-siann mn̄g: “Siánn-mih lâng?”", en: "I hesitated for a moment, then asked softly: 'Who's there?'"}
+  - {n: 10, hanji: "烏影頓蹬一下，隨旋去樓梯遐。", tailo: "Oo-iánn tùn-tenn--tsi̍t-ē, suî suan khì lâu-thui hia.", en: "The shape stopped short, then slipped away towards the stairs."}
+  - {n: 11, hanji: "Sam嘛精神矣。伊目睭猶褫袂開，就褪赤跤傱出去。", tailo: "Sam mā tsing-sîn--ah. I ba̍k-tsiu iáu thí bē khui, tō thǹg-tshiah-kha tsông--tshut-khì.", en: "Sam had woken up too. With his eyes still half shut, he rushed out barefoot."}
+  - {n: 12, hanji: "毋過伊聽重耽去，煞傱對電梯遐去。", tailo: "M̄-koh i thiann tîng-tânn--khì, suah tsông tuì tiān-thui hia khì.", en: "But he'd misheard, and dashed off towards the lift instead."}
+  - {n: 13, hanji: "我倚近樓梯，看著一个老阿婆坐佇椅頭仔，共一坩蘭花藏佇身軀後。", tailo: "Guá uá-kīn lâu-thui, khuànn-tio̍h tsi̍t ê lāu a-pô tsē tī í-thâu-á, kā tsi̍t khann lân-hue tshàng tī sin-khu āu.", en: "I went up to the stairs and saw an old lady sitting on a stool, hiding a potted orchid behind her."}
+  - {n: 14, hanji: "原來是五樓的陳阿婆。這款情景，我料想袂到。", tailo: "Guân-lâi sī gōo lâu ê Tân a-pô. Tsit khuán tsîng-kíng, guá liāu-sióng bē kàu.", en: "It was old Mrs Tân from the fifth floor. I could never have imagined such a scene."}
+  - {n: 15, hanji: "我共伊安搭：「阿婆，免驚。你哪會半暝仔佇遮？」", tailo: "Guá kā i an-tah: “A-pô, bián kiann. Lí ná ē puànn-mê-á tī tsia?”", en: "I reassured her: 'Don't be afraid. What are you doing here in the middle of the night?'"}
+  - {n: 16, hanji: "伊幌頭，講：「歹勢，我毋是刁工欲掩崁，是驚恁笑我。」", tailo: "I hàinn-thâu, kóng: “Pháinn-sè, guá m̄ sī thiau-kang beh am-khàm, sī kiann lín tshiò--guá.”", en: "She shook her head and said: 'I'm sorry. I didn't mean to hide it from you, I was just afraid you'd laugh at me.'"}
+  - {n: 17, hanji: "「透早的光線，干焦照會著斡角。花若無日頭，就袂開。」", tailo: "“Thàu-tsá ê kng-suànn, kan-na tsiò ē tio̍h uat-kak. Hue nā bô ji̍t-thâu, tō bē khui.”", en: "'The early-morning light only reaches the corner. Without sun, the flowers won't open.'"}
+  - {n: 18, hanji: "「我有當時仔睏袂去，就共逐家的花搬去遐等日頭。」", tailo: "“Guá ū-tang-sî-á khùn bē khì, tō kā ta̍k-ke ê hue puann khì hia tán ji̍t-thâu.”", en: "'Sometimes I can't sleep, so I carry everyone's flowers over there to wait for the sun.'"}
+  - {n: 19, hanji: "「阮翁猶佇咧的時，定定踅踅唸，講花佮人仝款，愛看著光。」", tailo: "“Guán ang iáu tī--leh ê sî, tiānn-tiānn se̍h-se̍h-liām, kóng hue kah lâng kāng-khuán, ài khuànn-tio̍h kng.”", en: "'When my husband was still alive, he was always going on about how flowers are like people: they need to see the light.'"}
+  - {n: 20, hanji: "彼時Sam才走轉來，看著阿婆，面煞紅記記。", tailo: "Hit sî Sam tsiah tsáu--tńg-lâi, khuànn-tio̍h a-pô, bīn suah âng-kì-kì.", en: "Only then did Sam come running back. When he saw the old lady he went bright red."}
+  - {n: 21, hanji: "隔工，伊佇斡角排一排椅頭仔，頂懸貼一張紙：「花的位」。", tailo: "Keh kang, i tī uat-kak pâi tsi̍t pâi í-thâu-á, tíng-kuân tah tsi̍t tiunn tsuá: “Hue ê uī”.", en: "The next day he set out a row of stools at the corner, with a sign on them: 'Reserved for flowers'."}
+  - {n: 22, hanji: "這馬，無人閣講啥物神祕的賊仔矣。日頭照入來，蘭花微微仔搖。", tailo: "Tsit-má, bô lâng koh kóng siánn-mih sîn-pì ê tsha̍t-á--ah. Ji̍t-thâu tsiò--ji̍p-lâi, lân-hue bî-bî-á iô.", en: "Nobody talks about a mysterious thief any more. The sun shines in, and the orchids sway slightly."}
+  - {n: 23, hanji: "王太太講，陳阿婆這站仔嘛較好睏矣。", tailo: "Ông thài-thài kóng, Tân a-pô tsit-tsām-á mā khah hó-khùn--ah.", en: "Mrs Ông says old Mrs Tân has been sleeping better too."}
+notes:
+  - {ref: 1, topic: vocab, text: "走廊 tsáu-lông = corridor. 花坩 hue-khann = flowerpot; 坩 khann alone counts potted plants (line 13)."}
+  - {ref: 2, topic: vocab, text: "頭起先 thâu-khí-sing = at first. 徙位 suá-uī = change places."}
+  - {ref: 3, topic: vocab, text: "斡角 uat-kak = corner, where a road or corridor turns."}
+  - {ref: 4, topic: vocab, text: "目頭 ba̍k-thâu = the space between the eyebrows; 目頭結結 (lit. 'brows in a knot') = frowning. 無定著 bô-tiānn-tio̍h = maybe."}
+  - {ref: 5, topic: vocab, text: "好玄 hònn-hiân = curious. 好 is read hònn here, not hó."}
+  - {ref: 6, topic: vocab, text: "動靜 tōng-tsīng = movement, sign of activity."}
+  - {ref: 7, topic: vocab, text: "起身 khí-sin = get up; set off. 恬喌喌 tiām-tsiuh-tsiuh = dead silent."}
+  - {ref: 8, topic: vocab, text: "烏影 oo-iánn = dark shape, shadow. 愣 gāng = be stunned; 愣去 'freeze'."}
+  - {ref: 9, topic: vocab, text: "躊躇 tiû-tû = hesitate. 一睏仔 tsi̍t-khùn-á = a little while."}
+  - {ref: 10, topic: vocab, text: "頓蹬 tùn-tenn = stop short, falter. 旋 suan = slip away; colloquial."}
+  - {ref: 11, topic: vocab, text: "褫 thí = open (the eyes, an umbrella). 褪赤跤 thǹg-tshiah-kha = barefoot. 傱 tsông = rush, dash."}
+  - {ref: 12, topic: grammar, text: "重耽 tîng-tânn = go wrong. After a verb it means the action went wrong: 聽重耽去 'mishear', 講重耽去 'say it wrong'."}
+  - {ref: 13, topic: vocab, text: "倚近 uá-kīn = go close to. 椅頭仔 í-thâu-á = stool. 蘭花 lân-hue = orchid. 藏 tshàng = hide (something)."}
+  - {ref: 14, topic: vocab, text: "情景 tsîng-kíng = scene, sight. 料想 liāu-sióng = foresee, imagine; 料想袂到 'never have expected'."}
+  - {ref: 15, topic: vocab, text: "安搭 an-tah = calm, reassure."}
+  - {ref: 16, topic: vocab, text: "幌頭 hàinn-thâu = shake one's head. 掩崁 am-khàm = cover up, conceal."}
+  - {ref: 17, topic: vocab, text: "光線 kng-suànn = light."}
+  - {ref: 18, topic: vocab, text: "有當時仔 ū-tang-sî-á = sometimes."}
+  - {ref: 19, topic: vocab, text: "踅踅唸 se̍h-se̍h-liām = go on and on about something. 踅 is 'go round in circles'."}
+  - {ref: 19, topic: grammar, text: "猶佇咧 iáu tī--leh = still be there; of a person, still be alive."}
+  - {ref: 21, topic: vocab, text: "隔工 keh kang = the next day."}
+  - {ref: 22, topic: vocab, text: "神祕 sîn-pì = mysterious. 微微仔 bî-bî-á = slightly, gently."}
+new_words:
+  - {tailo: tsáu-lông, hanji: 走廊, en: "corridor"}
+  - {tailo: hue-khann, hanji: 花坩, en: "flowerpot"}
+  - {tailo: thâu-khí-sing, hanji: 頭起先, en: "at first"}
+  - {tailo: suá-uī, hanji: 徙位, en: "change places, move"}
+  - {tailo: uat-kak, hanji: 斡角, en: "corner, turning"}
+  - {tailo: ba̍k-thâu, hanji: 目頭, en: "(between) the eyebrows"}
+  - {tailo: bô-tiānn-tio̍h, hanji: 無定著, en: "maybe"}
+  - {tailo: hònn-hiân, hanji: 好玄, en: "curious"}
+  - {tailo: tōng-tsīng, hanji: 動靜, en: "movement, sign of activity"}
+  - {tailo: khí-sin, hanji: 起身, en: "get up; set off"}
+  - {tailo: tiām-tsiuh-tsiuh, hanji: 恬喌喌, en: "dead silent"}
+  - {tailo: oo-iánn, hanji: 烏影, en: "dark shape, shadow"}
+  - {tailo: gāng, hanji: 愣, en: "be stunned, go blank"}
+  - {tailo: tiû-tû, hanji: 躊躇, en: "hesitate"}
+  - {tailo: tsi̍t-khùn-á, hanji: 一睏仔, en: "a little while"}
+  - {tailo: tùn-tenn, hanji: 頓蹬, en: "stop short, falter"}
+  - {tailo: suan, hanji: 旋, en: "slip away"}
+  - {tailo: thí, hanji: 褫, en: "open (eyes, umbrella)"}
+  - {tailo: thǹg-tshiah-kha, hanji: 褪赤跤, en: "barefoot"}
+  - {tailo: tîng-tânn, hanji: 重耽, en: "go wrong, get wrong"}
+  - {tailo: uá-kīn, hanji: 倚近, en: "go close to"}
+  - {tailo: í-thâu-á, hanji: 椅頭仔, en: "stool"}
+  - {tailo: lân-hue, hanji: 蘭花, en: "orchid"}
+  - {tailo: tshàng, hanji: 藏, en: "hide (something)"}
+  - {tailo: tsîng-kíng, hanji: 情景, en: "scene, sight"}
+  - {tailo: liāu-sióng, hanji: 料想, en: "foresee, imagine"}
+  - {tailo: an-tah, hanji: 安搭, en: "calm, reassure"}
+  - {tailo: hàinn-thâu, hanji: 幌頭, en: "shake one's head"}
+  - {tailo: am-khàm, hanji: 掩崁, en: "cover up, conceal"}
+  - {tailo: kng-suànn, hanji: 光線, en: "light"}
+  - {tailo: ū-tang-sî-á, hanji: 有當時仔, en: "sometimes"}
+  - {tailo: se̍h-se̍h-liām, hanji: 踅踅唸, en: "go on and on (about)"}
+  - {tailo: sîn-pì, hanji: 神祕, en: "mysterious"}
+  - {tailo: bî-bî-á, hanji: 微微仔, en: "slightly, gently"}
+exercises:
+  translate:
+    - {tailo: "Ông thài-thài ba̍k-thâu kat-kat, kóng: “Bô-tiānn-tio̍h sī tsha̍t-á!”", hanji: "王太太目頭結結，講：「無定著是賊仔！」", en: "Mrs Ông frowned and said: 'Maybe it's a thief!'"}
+    - {tailo: "Guá tiû-tû tsi̍t-khùn-á, tsiah sè-siann mn̄g: “Siánn-mih lâng?”", hanji: "我躊躇一睏仔，才細聲問：「啥物人？」", en: "I hesitated for a moment, then asked softly: 'Who's there?'"}
+    - {tailo: "Tsit khuán tsîng-kíng, guá liāu-sióng bē kàu.", hanji: "這款情景，我料想袂到。", en: "I could never have imagined such a scene."}
+    - {tailo: "Guá m̄ sī thiau-kang beh am-khàm, sī kiann lín tshiò--guá.", hanji: "我毋是刁工欲掩崁，是驚恁笑我。", en: "I didn't mean to hide it from you, I was just afraid you'd laugh at me."}
+    - {tailo: "Ji̍t-thâu tsiò--ji̍p-lâi, lân-hue bî-bî-á iô.", hanji: "日頭照入來，蘭花微微仔搖。", en: "The sun shines in, and the orchids sway slightly."}
+    - {tailo: "A-má ū-tang-sî-á ē se̍h-se̍h-liām, m̄-koh i nā an-tah lâng, siann-im tō tsin un-jiû.", hanji: "阿媽有當時仔會踅踅唸，毋過伊若安搭人，聲音就真溫柔。", en: "Grandma sometimes goes on and on, but when she's comforting someone, her voice is very gentle."}
+    - {tailo: "Gín-á thǹg-tshiah-kha tī tsáu-lông tsáu, thiann-tio̍h a-pah tńg--lâi, suî suan ji̍p-khì pâng-king.", hanji: "囡仔褪赤跤佇走廊走，聽著阿爸轉來，隨旋入去房間。", en: "The child was running barefoot in the corridor; hearing Dad come home, she slipped straight into her room."}
+  fill:
+    - {tailo: "Ta̍k-ke lóng kā hue-khann khǹg tī ___.", hanji: "逐家攏共花坩囥佇___。", answer: "tsáu-lông", answer_hanji: "走廊", en: "Everyone keeps their flowerpots in the corridor."}
+    - {tailo: "Uat-kak ū tsi̍t ê oo-iánn, guá kui ê lâng ___--khì.", hanji: "斡角有一个烏影，我規个人___去。", answer: "gāng", answer_hanji: "愣", en: "At the corner there was a dark shape, and I froze."}
+    - {tailo: "I ba̍k-tsiu iáu ___ bē khui.", hanji: "伊目睭猶___袂開。", answer: "thí", answer_hanji: "褫", en: "He still couldn't get his eyes open."}
+    - {tailo: "I kā tsi̍t khann lân-hue ___ tī sin-khu āu.", hanji: "伊共一坩蘭花___佇身軀後。", answer: "tshàng", answer_hanji: "藏", en: "She was hiding a potted orchid behind her."}
+    - {tailo: "Thàu-tsá ê ___, kan-na tsiò ē tio̍h uat-kak.", hanji: "透早的___，干焦照會著斡角。", answer: "kng-suànn", answer_hanji: "光線", en: "The early-morning light only reaches the corner."}
+    - {tailo: "___, guá bô ài tsia̍h khóo-kue, bué--á bān-bān-á kuàn-sì, tsit-má suah tsin ài tsia̍h.", hanji: "___，我無愛食苦瓜，尾仔慢慢仔慣勢，這馬煞真愛食。", answer: "Thâu-khí-sing", answer_hanji: "頭起先", en: "At first I didn't like bitter melon; then I slowly got used to it, and now I love it."}
+audio: []
