@@ -10,7 +10,7 @@ dialogue:
   - {n: 4, hanji: "樓跤的王太太目頭結結，講：「無定著是賊仔！」", tailo: "Lâu-kha ê Ông thài-thài ba̍k-thâu kat-kat, kóng: “Bô-tiānn-tio̍h sī tsha̍t-á!”", en: "Mrs Ông from downstairs frowned and said: 'Maybe it's a thief!'"}
   - {n: 5, hanji: "Sam真好玄：「賊仔哪會干焦徙花，無偷提物件？」", tailo: "Sam tsin hònn-hiân: “Tsha̍t-á ná ē kan-na suá hue, bô thau-the̍h mi̍h-kiānn?”", en: "Sam was very curious: 'Why would a thief only move flowers and not steal anything?'"}
   - {n: 6, hanji: "彼暗兩點外，我聽著外口有動靜：有人咧行路，跤步足輕。", tailo: "Hit àm nn̄g tiám guā, guá thiann-tio̍h guā-kháu ū tōng-tsīng: ū lâng teh kiânn-lōo, kha-pōo tsiok khin.", en: "That night, just after two, I heard something stirring outside: someone was walking, very lightly."}
-  - {n: 7, hanji: "我起身，偷偷仔共門拍開。規條走廊恬喌喌。", tailo: "Guá khí-sin, thau-thau-á kā mn̂g phah-khui. Kui tiâu tsáu-lông tiām-tsiuh-tsiuh.", en: "I got up and quietly opened the door. The whole corridor was dead silent."}
+  - {n: 7, hanji: "我起身，偷偷仔共門拍開。規條走廊恬恬，一點仔聲都無。", tailo: "Guá khí-sin, thau-thau-á kā mn̂g phah-khui. Kui tiâu tsáu-lông tiām-tiām, tsi̍t-tiám-á siann to bô.", en: "I got up and quietly opened the door. The whole corridor was quiet, without a sound."}
   - {n: 8, hanji: "斡角有一个烏影，手裡毋知捀啥物。我規个人愣去。", tailo: "Uat-kak ū tsi̍t ê oo-iánn, tshiú--lí m̄ tsai phâng siánn-mih. Guá kui ê lâng gāng--khì.", en: "At the corner there was a dark shape, holding something in its hands. I froze."}
   - {n: 9, hanji: "我躊躇一睏仔，才細聲問：「啥物人？」", tailo: "Guá tiû-tû tsi̍t-khùn-á, tsiah sè-siann mn̄g: “Siánn-mih lâng?”", en: "I hesitated for a moment, then asked softly: 'Who's there?'"}
   - {n: 10, hanji: "烏影頓蹬一下，隨旋去樓梯遐。", tailo: "Oo-iánn tùn-tenn--tsi̍t-ē, suî suan khì lâu-thui hia.", en: "The shape stopped short, then slipped away towards the stairs."}
@@ -34,7 +34,7 @@ notes:
   - {ref: 4, topic: vocab, text: "目頭 ba̍k-thâu = the space between the eyebrows; 目頭結結 (lit. 'brows in a knot') = frowning. 無定著 bô-tiānn-tio̍h = maybe."}
   - {ref: 5, topic: vocab, text: "好玄 hònn-hiân = curious. 好 is read hònn here, not hó."}
   - {ref: 6, topic: vocab, text: "動靜 tōng-tsīng = movement, sign of activity."}
-  - {ref: 7, topic: vocab, text: "起身 khí-sin = get up; set off. 恬喌喌 tiām-tsiuh-tsiuh = dead silent."}
+  - {ref: 7, topic: vocab, text: "起身 khí-sin = get up; set off."}
   - {ref: 8, topic: vocab, text: "烏影 oo-iánn = dark shape, shadow. 愣 gāng = be stunned; 愣去 'freeze'."}
   - {ref: 9, topic: vocab, text: "躊躇 tiû-tû = hesitate. 一睏仔 tsi̍t-khùn-á = a little while."}
   - {ref: 10, topic: vocab, text: "頓蹬 tùn-tenn = stop short, falter. 旋 suan = slip away; colloquial."}
@@ -61,7 +61,6 @@ new_words:
   - {tailo: hònn-hiân, hanji: 好玄, en: "curious"}
   - {tailo: tōng-tsīng, hanji: 動靜, en: "movement, sign of activity"}
   - {tailo: khí-sin, hanji: 起身, en: "get up; set off"}
-  - {tailo: tiām-tsiuh-tsiuh, hanji: 恬喌喌, en: "dead silent"}
   - {tailo: oo-iánn, hanji: 烏影, en: "dark shape, shadow"}
   - {tailo: gāng, hanji: 愣, en: "be stunned, go blank"}
   - {tailo: tiû-tû, hanji: 躊躇, en: "hesitate"}

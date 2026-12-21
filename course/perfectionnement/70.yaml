@@ -2,7 +2,7 @@ id: 70
 title: {en: "Review 10: the wedding banquet", tailo: "Ho̍k-si̍p", hanji: "復習"}
 genre: review
 review: true
-setting: "The last lesson. The wedding banquet in front of the temple in A-kong's village, the rings safely found (進修 69). A-ióng hosts. Everything comes from 進修 64–69."
+setting: "The end of the story. The wedding banquet in front of the temple in A-kong's village, the rings safely found (進修 69). A-ióng hosts. Everything comes from 進修 64–69."
 dialogue:
   - {n: 1, speaker: A-ióng, hanji: "各位親情朋友，逐家好！今仔日是Sam佮秀蘭結婚的好日子，歡迎逐家來食辦桌。", tailo: "Kok-uī tshin-tsiânn pîng-iú, ta̍k-ke hó! Kin-á-ji̍t sī Sam kah Siù-lân kiat-hun ê hó ji̍t-tsí, huan-gîng ta̍k-ke lâi tsia̍h pān-toh.", en: "Family and friends, welcome! Today is Sam and Siù-lân's wedding day: welcome to the banquet."}
   - {n: 2, speaker: A-ióng, hanji: "頭先，阮欲多謝林伯。伊老神在在，共失落的手指揣轉來。", tailo: "Thâu-sing, guán beh to-siā Lîm peh. I lāu-sîn-tsāi-tsāi, kā sit-lo̍h ê tshiú-tsí tshuē--tńg-lâi.", en: "First, we want to thank Uncle Lîm. Cool as you like, he found the lost rings."}
@@ -39,7 +39,7 @@ notes:
   - {ref: 14, topic: vocab, text: "The proficiency test (進修 68): 檢定, 聽力, 閱讀, 作文, 復習, 目箍."}
   - {ref: 17, topic: vocab, text: "The song (進修 67): 天涯, 浪子, 彈, 弦, 有緣, 相逢, 無緣, 相識."}
   - {ref: 25, topic: vocab, text: "做主 = be in charge, make the decisions."}
-  - {ref: 0, topic: culture, text: "This is the end of the wedding story. 多謝你一路綴阮學到遮! Thank you for coming all the way with us. The lessons that follow stand alone."}
+  - {ref: 0, topic: culture, text: "This is the end of the wedding story. 多謝你一路綴阮學到遮! Thank you for coming all the way with us. Two stand-alone lessons follow, then 文學, the short stories."}
 new_words: []
 exercises:
   translate:
