@@ -18,8 +18,9 @@ HEAD = ('# Every word-card id the published page has had: tools/build_app.py kee
 
 def ids_of(page):
     s = open(page, encoding='utf-8').read()
-    m = re.search(r'<script[^>]*type="application/json"[^>]*>(.*?)</script>', s, re.S)
-    return set(json.loads(m.group(1))['dict'])
+    # the dictionary has a block of its own (reader-lexicon) since 13 Dec 2026; before, it was in the first block
+    blocks = dict(re.findall(r'<script type="application/json" id="([\w-]+)">(.*?)</script>', s, re.S))
+    return set(json.loads(blocks['reader-lexicon']) if 'reader-lexicon' in blocks else json.loads(blocks['app-data'])['dict'])
 
 
 def main():

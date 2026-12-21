@@ -89,6 +89,7 @@
 一目𥍉仔|tsit8-bak8-nih-a2
 一直|it-tit8
 一睏|tsit8-khun3
+一睏仔|tsit8-khun3-a2
 一礐屎|tsit8-hak8-sai2
 一般|it-puann
 一般人|it-puann-lang5
@@ -393,6 +394,7 @@
 代|tai7
 代價|tai7-ke3
 代先|tai7-sing
+代替|tai7-the3
 代筆|tai7-pit
 代表|tai7-piau2
 代誌|tai7-tsi3
@@ -400,12 +402,14 @@
 以|i2
 以上|i2-siong7
 以前|i2-tsing5
+以及|i2-kip8
 以後|i2-au7
 以早|i2-tsa2
 仰|giong2
 仵|ngoo2
 件|kiann7
 任|jim7
+任何|jim7-ho5
 任務|jim7-bu7
 份|hun7
 份量|hun7-liong7
@@ -488,6 +492,7 @@
 便所|pian7-soo2
 便當|pian7-tong
 便當篋仔|pian7-tong-kheh-a2
+係|he7
 促|tshiok
 促進|tshiok-tsin3
 俍|lang7
@@ -499,6 +504,7 @@
 保|po2
 保存|po2-tsun5
 保庇|po2-pi3
+保持|po2-tshi5
 保留|po2-liu5
 保管|po2-kuan2
 保育|po2-iok8
@@ -551,6 +557,7 @@
 倚來|ua2-lai5
 倚壁|ua2-piah
 倚蹛|ua2-tua3
+倚近|ua2-kin7
 倚靠|ua2-kho3
 借|tsioh
 借問|tsioh-mng7
@@ -673,6 +680,7 @@
 兄弟|hiann-ti7
 兄弟仔|hiann-ti7-a2
 充|tshiong
+充滿|tshiong-buan2
 充電|tshiong-tian7
 充電器|tshiong-tian7-khi3
 兆|tiau7
@@ -690,6 +698,7 @@
 光景|kong-king2
 光榮|kong-ing5
 光焱焱|kng-iann7-iann7
+光線|kng-suann3
 克|khik
 克虧|khik-khui
 免|bian2
@@ -724,6 +733,7 @@
 全壘打|tsuan5-lui2-tann2
 全家|tsuan5-ke
 全家人|tsuan5-ke-lang5
+全然|tsuan5-jian5
 全部|tsuan5-poo7
 兩|niu2
 兩|nng7
@@ -1023,6 +1033,7 @@
 動機|tong7-ki
 動物|tong7-but8
 動物園|tong7-but8-hng5
+動靜|tong7-tsing7
 務|bu7
 勝|sing3
 勝利|sing3-li7
@@ -1101,6 +1112,7 @@
 半年|puann3-ni5
 半晡|puann3-poo
 半暝|puann3-me5
+半暝仔|puann3-me5-a2
 半路|puann3-loo7
 卌|siap
 卌外|siap-gua7
@@ -1248,6 +1260,7 @@
 各人|kok-lang5
 各位|kok-ui7
 各樣|koh-iunn7
+各種|kok-tsiong2
 各行各業|kok-hang5-kok-giap8
 各馝|kok-pih
 合|hah8
@@ -1571,6 +1584,7 @@
 四十|si3-tsap8
 四十九|si3-tsap8-kau2
 四句聯|si3-ku3-lian5
+四常|su3-siong5
 四序|su3-si7
 四散|si3-suann3
 四月|si3-gueh8
@@ -1701,6 +1715,7 @@
 坦敧身|than2-khi-sin
 坦橫|than2-huainn5
 坦白|than2-pik8
+坩|khann
 坪|phiann5
 坱|ing
 坱埃|ing-ia
@@ -2016,8 +2031,10 @@
 好款|ho2-khuan2
 好歹|ho2-phainn2
 好漢|ho2-han3
+好玄|honn3-hian5
 好用|ho2-iong7
 好看|ho2-khuann3
+好睏|ho2-khun3
 好禮|ho2-le2
 好空|ho2-khang
 好笑|ho2-tshio3
@@ -2178,6 +2195,7 @@
 安慰|an-ui3
 安打|an-tann2
 安排|an-pai5
+安搭|an-tah
 安靜|an-tsing7
 宋|song3
 宋江陣|song3-kang-tin7
@@ -2357,6 +2375,8 @@
 少數|tsio2-soo3
 少爺|siau3-ia5
 尚|siunn7
+尤|iu5
+尤其|iu5-ki5
 尪|ang
 尪仔|ang-a2
 尪仔標|ang-a2-phiau
@@ -2466,6 +2486,7 @@
 差|tsha
 差|tshai
 差不多|tsha-put-to
+差別|tsha-piat8
 差異|tsha-i7
 己|ki7
 已|i2
@@ -2513,6 +2534,7 @@
 帽|bo7
 帽仔|bo7-a2
 幌|hainn3
+幌頭|hainn3-thau5
 幕|boo7
 幫|pang
 幫助|pang-tsoo7
@@ -2595,6 +2617,7 @@
 廂|siunn
 廈|e7
 廈門|e7-mng5
+廊|long5
 廍|phoo7
 廕|im3
 廖|liau7
@@ -2707,6 +2730,7 @@
 得罪|tik-tsue7
 得著|tit-tioh8
 徙|sua2
+徙位|sua2-ui7
 徙跤|sua2-kha
 徛|khia7
 徛家|khia7-ke
@@ -2722,6 +2746,7 @@
 微|bi
 微|bi5
 微|bui
+微微仔|bi5-bi5-a2
 徵|ting
 德|tik
 徼|khio3
@@ -2850,6 +2875,7 @@
 情份|tsing5-hun7
 情形|tsing5-hing5
 情意|tsing5-i3
+情景|tsing5-king2
 情理|tsing5-li2
 情義|tsing5-gi7
 情面|tsing5-bin7
@@ -2865,6 +2891,7 @@
 想|siong2
 想|siunn7
 想欲|siunn7-beh
+想法|siunn7-huat
 想著|siunn7-tioh8
 想講|siunn7-kong2
 想起|siunn7-khi2
@@ -2887,6 +2914,7 @@
 感|kam2
 感冒|kam2-moo7
 感動|kam2-tong7
+感受|kam2-siu7
 感心|kam2-sim
 感恩|kam2-un
 感情|kam2-tsing5
@@ -2894,6 +2922,7 @@
 感激|kam2-kik
 感覺|kam2-kak
 感謝|kam2-sia7
+愣|gang7
 慄|lak8
 慄慄掣|lak8-lak8-tshuah
 慈|tsu5
@@ -2914,6 +2943,7 @@
 慣|kuan3
 慣勢|kuan3-si3
 慧|hui7
+慮|li7
 慰|ui3
 慳|kian
 慼|tsheh
@@ -2932,6 +2962,7 @@
 應|ing
 應|ing3
 應徵|ing3-ting
+應話|in3-ue7
 應該|ing-kai
 應驗|ing3-giam7
 懍|lun2
@@ -2968,6 +2999,8 @@
 成長|sing5-tiong2
 我|gua2
 戒|kai3
+或|hik8
+或者|hik8-tsia2
 戥|ting2
 戥仔|ting2-a2
 戰|tsian3
@@ -3087,7 +3120,9 @@
 承認|sing5-jin7
 承諾|sing5-lok8
 技|ki
+把|pa2
 把|pe2
+把握|pa2-ak
 抌|tim3
 抐|la7
 抐抐|la7-la7
@@ -3336,6 +3371,7 @@
 掛|kua3
 掛心|khua3-sim
 掛意|kua3-i3
+掛掉|kua3-tiau7
 掛號|kua3-ho7
 掜|tau
 掠|liah8
@@ -3358,7 +3394,10 @@
 接納|tsiap-lap8
 接著|tsiap-tioh8
 接觸|tsiap-tshiok
+接近|tsiap-kin7
 接駁車|tsiap-pok-tshia
+控|khong3
+控制|khong3-tse3
 推|the
 推|thui
 推|tshui
@@ -3369,6 +3408,7 @@
 掩|am
 掩|iam2
 掩|ng
+掩崁|am-kham3
 掩掩揜揜|ng-ng-iap-iap
 掮|khainn
 掰|pue2
@@ -3400,6 +3440,7 @@
 換做|uann7-tso3
 揜|iap
 揜貼|iap-thiap
+握|ak
 揣|tshue7
 揣著|tshue7-tioh8
 揣頭路|tshue7-thau5-loo7
@@ -3692,6 +3733,8 @@
 斑馬線|pan-ma2-suann3
 斗|tau2
 料|liau7
+料想|liau7-siong2
+料想袂到|liau7-siong2-be7-kau3
 料理|liau7-li2
 斜|tshuah8
 斟|thin5
@@ -3700,6 +3743,7 @@
 斟酌|tsim-tsiok
 斟酒|thin5-tsiu2
 斡|uat
+斡角|uat-kak
 斤|kin
 斧|poo2
 斧頭|poo2-thau5
@@ -3741,6 +3785,7 @@
 旅客|li2-kheh
 旅行|li2-hing5
 旅館|li2-kuan2
+旋|suan
 族|tsok8
 族群|tsok8-kun5
 族親|tsok8-tshin
@@ -3925,6 +3970,7 @@
 有歲|u7-hue3
 有法度|u7-huat-too7
 有理|u7-li2
+有當時仔|u7-tang-si5-a2
 有神|u7-sin5
 有緣|u7-ian5
 有耳無喙|u7-hinn7-bo5-tshui3
@@ -4148,6 +4194,7 @@
 椅仔|i2-a2
 椅條|i2-liau5
 椅苴|i2-tsu7
+椅頭仔|i2-thau5-a2
 植|sit8
 植物|sit8-but8
 椏|ue
@@ -4457,6 +4504,7 @@
 氣|khi3
 氣|khui3
 氣力|khui3-lat8
+氣口|khui3-khau2
 氣掣掣|khi3-tshuah-tshuah
 氣概|khi3-khai3
 氣氛|khi3-hun
@@ -4878,6 +4926,7 @@
 烏㽎㽎|oo-sim3-sim3
 烏坵鄉|oo-khiu-hiong
 烏字|oo-ji7
+烏影|oo-iann2
 烏暗|oo-am3
 烏枋|oo-pang
 烏枋邊|oo-pang-pinn
@@ -4935,6 +4984,8 @@
 無夠|bo5-kau3
 無天良|bo5-thian-liong5
 無奈|bo5-nai7
+無定|bo5-tiann7
+無定著|bo5-tiann7-tioh8
 無差|bo5-tsha
 無彩|bo5-tshai2
 無影|bo5-iann2
@@ -5193,6 +5244,7 @@
 獸|siu3
 獸醫|siu3-i
 獻|hian3
+玄|hian5
 玉|giok8
 玉皇大帝|giok8-hong5-tai7-te3
 玉蘭花|giok8-lan5-hue
@@ -5537,6 +5589,7 @@
 目睭皮|bak8-tsiu-phue5
 目箍|bak8-khoo
 目鏡|bak8-kiann3
+目頭|bak8-thau5
 目𥍉仔|bak8-nih-a2
 盲|me5
 直|tit8
@@ -5765,6 +5818,7 @@
 神像|sin5-siong7
 神明|sin5-bing5
 神桌|sin5-toh
+神祕|sin5-pi3
 神經|sin5-king
 神聖|sin5-sing3
 神轎|sin5-kio7
@@ -5887,6 +5941,7 @@
 窗|thang
 窗|tshong
 窗仔|thang-a2
+窗仔跤|thang-a2-kha
 窗仔邊|thang-a2-pinn
 窗仔門|thang-a2-mng5
 窞|tham7
@@ -6198,6 +6253,7 @@
 結拜|kiat-pai3
 結束|kiat-sok
 結果|kiat-ko2
+結結|kat-kat
 結論|kiat-lun7
 絕|tseh8
 絕|tsuat8
@@ -6265,6 +6321,7 @@
 總算|tsong2-sng3
 總舖|tsong2-phoo3
 總舖師|tsong2-phoo3-sai
+總講|tsong2-kong2
 績|tsik
 繁|huan5
 繁榮|huan5-ing5
@@ -6372,8 +6429,10 @@
 老神在在|lau7-sin5-tsai7-tsai7
 老街|lau7-ke
 老阿伯|lau7-a-peh
+老阿婆|lau7-a-po5
 考|kho2
 考場|kho2-tiunn5
+考慮|kho2-li7
 考牢|kho2-tiau5
 考生|kho2-sing
 考著|kho2-tioh8
@@ -6400,6 +6459,7 @@
 耳鉤|hinn7-kau
 耶|ia5
 耶穌|ia5-soo
+耽|tann5
 聊|liau5
 聖|siann3
 聖|sing3
@@ -6416,6 +6476,7 @@
 聰|tshong
 聰明|tshong-bing5
 聲|siann
+聲嗽|siann-sau3
 聲調|siann-tiau7
 聲音|siann-im
 職|tsit
@@ -6482,6 +6543,7 @@
 胸|hing
 胸坎|hing-kham2
 能|ling5
+能力|ling5-lik8
 胿|kui
 脂|tsi
 脈|meh8
@@ -6647,6 +6709,7 @@
 花|hua
 花|hue
 花嗄嗄|hue-sa3-sa3
+花坩|hue-khann
 花店|hue-tiam3
 花枝|hue-ki
 花欉|hue-tsang5
@@ -6902,6 +6965,7 @@
 藃蟶|hiauh-than
 藍|na5
 藍色|na5-sik
+藏|tshang3
 藕|ngau7
 藝|ge7
 藝術|ge7-sut8
@@ -7086,6 +7150,7 @@
 表演|piau2-ian2
 表現|piau2-hian7
 表示|piau2-si7
+表達|piau2-tat8
 表面|piau2-bin7
 衫|sann
 衫仔|sann-a2
@@ -7153,6 +7218,8 @@
 褪|thng3
 褪腹裼|thng3-pak-theh
 褪褲|thng3-khoo3
+褪赤跤|thng3-tshiah-kha
+褫|thi2
 褲|khoo3
 褲帶|khoo3-tua3
 褲跤|khoo3-kha
@@ -7173,7 +7240,9 @@
 西瓜皮|si-kue-phue5
 西裝|se-tsong
 西醫|se-i
+要|iau
 要|iau3
+要求|iau-kiu5
 要緊|iau3-kin2
 覆|hok
 見|kian3
@@ -7306,6 +7375,7 @@
 試看覓|tshi3-khuann3-mai7
 詩|si
 話|ue7
+話題|ue7-te5
 該|kai
 詳|siong5
 詳細|siong5-se3
@@ -7332,6 +7402,7 @@
 誠懇|sing5-khun2
 誤|goo7
 誤會|goo7-hue7
+誤解|goo7-kai2
 誦|siong7
 誦經|siong7-king
 說|suat
@@ -7559,6 +7630,7 @@
 走來走去|tsau2-lai5-tsau2-khi3
 走傱|tsau2-tsong5
 走去|tsau2-khi3
+走廊|tsau2-long5
 走標|tsau2-pio
 走精|tsau2-tsing
 走縒|tsau2-tsuah8
@@ -7585,6 +7657,7 @@
 起色|khi2-sik
 起行|khi2-kiann5
 起訴|khi2-soo3
+起身|khi2-sin
 起雞母皮|khi2-ke-bo2-phue5
 起頭|khi2-thau5
 起風|khi2-hong
@@ -7679,11 +7752,15 @@
 蹤|tsong
 蹧|tsau
 蹧躂|tsau-that
+蹬|tenn
 蹽|liau5
 蹽溪仔|liau5-khe-a2
 蹽落去|liau5-loh8-khi3
 躂|that
 躄|phih
+躇|tu5
+躊|tiu5
+躊躇|tiu5-tu5
 躘|liong3
 躘被|liong3-phue7
 身|sin
@@ -8027,6 +8104,7 @@
 重傷|tang7-siong
 重敧爿|tang7-khi-ping5
 重新|tiong5-sin
+重耽|ting5-tann5
 重要|tiong7-iau3
 重視|tiong7-si7
 重點|tiong7-tiam2
@@ -8241,9 +8319,11 @@
 闊|khuah
 關|kuainn
 關|kuan
+關係|kuan-he7
 關公|kuan-kong
 關心|kuan-sim
 關機|kuainn-ki
+關鍵|kuan-kian7
 阮|guan2
 阮|gun2
 防|hong5
@@ -8319,6 +8399,7 @@
 陣頭|tin7-thau5
 除|tu5
 除了|tu5-liau2
+除非|tu5-hui
 陪|pue5
 陪伴|pue5-phuann7
 陰|im
@@ -8337,6 +8418,7 @@
 階段|kai-tuann7
 隔|keh
 隔壁|keh-piah
+隔工|keh-kang
 隔轉工|keh-tng2-kang
 際|tse3
 隨|sui5
@@ -8361,6 +8443,7 @@
 雕|tiau
 雖|sui
 雖然|sui-jian5
+雖罔|sui-bong2
 雙|siang
 雙心|siang-sim
 雙手|siang-tshiu2
@@ -8484,6 +8567,7 @@
 面前|bin7-tsing5
 面子|bin7-tsu2
 面容|bin7-iong5
+面對|bin7-tui3
 面巾|bin7-kin
 面桶|bin7-thang2
 面皮|bin7-phue5
@@ -8542,8 +8626,10 @@
 頒獎|pan-tsiong2
 頒發|pan-huat
 頓|tng3
+頓|tun3
 頓印|tng3-in3
 頓著|tng3-tioh8
+頓蹬|tun3-tenn
 頕|tam3
 頕低|tam3-ke7
 頕垂|tam3-sue5
@@ -8573,6 +8659,7 @@
 頭疼|thau5-thiann3
 頭眩|thau5-hin5
 頭腦|thau5-nau2
+頭起先|thau5-khi2-sing
 頭路|thau5-loo7
 頭頂|thau5-ting2
 頭鬃|thau5-tsang
