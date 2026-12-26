@@ -28,6 +28,7 @@ course files as a model for pacing and structure only (kept in the git-ignored `
   Exam tab that exists only when this device's token can read the private repo.
 - **Audio:** MOE headword and example recordings are fetched at build time by the workflow. Native-speaker
   recordings: tooling done (`record.html`, `tools/import_recordings.py`), **no clips imported yet**.
+  Since 26 Dec 2026 each dialogue line has a synthetic voice (`tools/tts.py`, workflow *Lesson voice*, `docs/audio.md`).
 - **Podcast tab:** 《隔壁 ê 戇人》, show notes from the RSS feed, audio streamed from SoundOn.
 - **Video tab:** 《市井豪門》 (FTV drama, official YouTube uploads), episodes listed in `course/video.yaml` (EP1 so far),
   played in YouTube's embedded player. Transcripts are private. See `docs/video.md`.

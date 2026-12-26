@@ -30,6 +30,7 @@ import moe_examples  # noqa: E402
 import sutian  # noqa: E402
 import taigi_chars  # noqa: E402
 import tone_drill  # noqa: E402
+import tts  # noqa: E402
 import zh_words  # noqa: E402
 import podcast  # noqa: E402
 MOE_EX = moe_examples.load()
@@ -430,7 +431,8 @@ for card in dictionary.values():
     ex = card.get('example') or {}
     if ex.get('audio') and ex.get('hanji') and ex.get('tailo'):
         examples[(ex['hanji'], ex['tailo'].casefold())] = ex['audio']
-n_rec = 0
+n_rec = n_tts = 0
+TTS = os.path.join(ROOT, 'app/dist/audio/tts')   # synthetic voice (tools/tts.py, branch lesson-audio)
 for L in lessons:
     for ln in L['lines']:
         cid = f"L{L['id']:03d}-{ln['n']:02d}"
@@ -444,6 +446,9 @@ for L in lessons:
             ln['audio'] = audio
             ln['voice'] = 'MOE dictionary'
             n_rec += 1
+        elif os.path.exists(os.path.join(TTS, f := tts.clip(L['id'], ln['n'], ln['tailo']))):
+            ln['audio'], ln['voice'], ln['synth'] = f'audio/tts/{f}', tts.NAME, 1
+            n_tts += 1
 data['recorded'] = n_rec
 # ---- Mandarin (華語) words: every Mandarin text the app shows is tappable (zhLine() in the template). One table of the
 # words used, {word: "score|pinyin<TAB>English" lines}, and the readings chosen by the sentence where they differ from a
@@ -526,4 +531,4 @@ print('English on word cards:', ', '.join(f'{k} {v}' for k, v in _src.most_commo
 open(os.path.join(ROOT, 'app/dist/english-auto.txt'), 'w', encoding='utf-8').write(''.join(
     f"{c['hanji']}\t{c.get('tailo') or c['tkey']}\t{c.get('gloss_src') or 'none'}\t{c.get('gloss') or ''}\n"
     for c in dictionary.values() if c.get('gloss_src') or not c.get('gloss')))
-print(out, f'{len(lessons)} lessons, {len(dictionary)} dictionary cards, {have}/{len(need)} with audio, {have_ex}/{len(need_ex)} examples with audio, {n_rec} recorded lines, {len(show['episodes']) if show else 0} podcast episodes, {os.path.getsize(out) // 1024} KB')
+print(out, f'{len(lessons)} lessons, {len(dictionary)} dictionary cards, {have}/{len(need)} with audio, {have_ex}/{len(need_ex)} examples with audio, {n_rec} recorded lines, {n_tts} synthetic, {len(show['episodes']) if show else 0} podcast episodes, {os.path.getsize(out) // 1024} KB')

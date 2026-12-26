@@ -1023,11 +1023,12 @@ function showLesson(L) {
       : `<p class="setting" style="margin:0">${esc(L.setting)}</p>`}
     ${(() => { const w = L.id - waveOff(L.id); return !WAVE && isP(w) === isP(L.id) && DATA.lessons.some(l => l.id === w) ? `<button class="card wave" data-go="wave-${w}"><span class="eyebrow">${L.review ? 'Review · second wave' : 'Second wave'}${waveAt[w] ? ' · done ✓' : ''}</span><span>With this lesson, also redo <b>${lname(w)}</b> in active mode: read the English, say it in Taigi.</span></button>` : ''; })()}
     ${toolbar(!WAVE)}
+    ${!WAVE && L.lines.some(l => l.audio) ? `<div class="row"><button class="btn small line" id="playall">▶ Listen to the dialogue</button></div>` : ''}
     <div class="lines" id="dlg">${L.lines.map((ln, li) => { REVEAL['l' + li] = [ln.en, ln.zh]; return `
       <div class="sent" id="line-${ln.n}">
         <div class="who">${ln.speaker ? `<span class="av ${speakers.indexOf(ln.speaker) % 2 ? 'b' : ''}">${esc(ln.speaker[0])}</span>${esc(ln.speaker)}` : ''}<span class="n">${ln.n}</span></div>
         ${active ? `<div class="en act">${esc(ln.en)}</div><button class="reveal" data-tw="${li}">Show Taigi</button><div class="txt" id="tw-${li}" hidden>${sentence(ln.tokens, 'L' + li)}</div>` : `<div class="txt">${sentence(ln.tokens, 'L' + li)}</div>`}
-        <div class="under">${ln.audio ? `<button class="lplay rec" data-lplay="${li}" aria-label="Listen to line ${ln.n}" title="Recorded by ${esc(ln.voice || 'a native speaker')}">▶</button>` : lineAudio(ln.tokens).length ? `<button class="lplay" data-lplay="${li}" aria-label="Listen to line ${ln.n} word by word" title="Word by word (dictionary recordings)">▶</button>` : ''}${active ? '' : enLine(ln.en, ln.zh, 'l' + li)}${WAVE ? '' : (notesBy[ln.n] || []).map(k => `<button class="nlink" data-note="${k}" aria-label="Note ${k}">${k}</button>`).join('')}</div>
+        <div class="under">${ln.audio ? `<button class="lplay rec" data-lplay="${li}" aria-label="Listen to line ${ln.n}" title="${ln.synth ? 'Synthetic voice' : 'Recorded by ' + esc(ln.voice || 'a native speaker')}">▶</button>` : lineAudio(ln.tokens).length ? `<button class="lplay" data-lplay="${li}" aria-label="Listen to line ${ln.n} word by word" title="Word by word (dictionary recordings)">▶</button>` : ''}${active ? '' : enLine(ln.en, ln.zh, 'l' + li)}${WAVE ? '' : (notesBy[ln.n] || []).map(k => `<button class="nlink" data-note="${k}" aria-label="Note ${k}">${k}</button>`).join('')}</div>
       </div>`; }).join('')}</div>
     ${!WAVE && (notesBy[0] || []).length ? `<div class="under recap"><span class="sub">Recap notes</span>${notesBy[0].map(k => `<button class="nlink" data-note="${k}" aria-label="Note ${k}">${k}</button>`).join('')}</div>` : ''}
     ${active ? `<div class="row"><button class="btn small quiet" id="show-all">Show all the Taigi</button></div>` : ''}
@@ -1053,7 +1054,8 @@ function showLesson(L) {
   $$('[data-tw]', main).forEach(b => b.onclick = () => { $('#tw-' + b.dataset.tw).hidden = false; b.remove(); });
   const sa = $('#show-all', main); if (sa) sa.onclick = () => { $$('[data-tw]', main).forEach(b => b.click()); sa.remove(); };
   $$('[data-note]', main).forEach(b => b.onclick = () => openNote(L, +b.dataset.note));
-  $$('[data-lplay]', main).forEach(b => b.onclick = () => playLine(+b.dataset.lplay, b));
+  $$('[data-lplay]', main).forEach(b => b.onclick = () => { allRun++; playAllLabel(false); playLine(+b.dataset.lplay, b); });
+  const pa = $('#playall'); if (pa) pa.onclick = () => playAll(L);
   $$('[data-word]', main).forEach(b => b.onclick = () => openCard(b.dataset.word));
   const aa = $('#addall', main); if (aa) aa.onclick = () => { const n = listSet('lessons', L.new_words.map(w => w.id), true); toast(n ? `${n} words added to Lessons` : 'Already in your Lessons list'); markListed(); };
   const ak = $('#anki', main); if (ak) ak.onclick = () => copyText(L.new_words.map(w => [w.hanji, w.tailo, w.en || '', (DATA.dict[w.id] && DATA.dict[w.id].mandarin || []).slice(0, 2).join('、'), lname(L.id)].join('\t')).join('\n'), ak, 'Copied · in Anki: File › Import, fields separated by Tab');
@@ -2242,6 +2244,26 @@ function play(src, btn) {
 function wordAudio(t) { const c = t.w && t.w.id && DATA.dict[t.w.id]; return !c ? (t.w && t.w.as) || [] : c.audio ? [c.audio] : c.audio_seq || []; }
 function lineAudio(tokens) { return tokens.map((t, i) => [t, i]).filter(([t]) => wordAudio(t).length); }
 let lineRun = 0;
+// "Listen to the dialogue": the recorded lines in turn; the same button, any other ▶ or leaving the lesson stops it
+let allRun = 0;
+function playAllLabel(on) { const b = $('#playall'); if (b) b.textContent = on ? '■ Stop' : '▶ Listen to the dialogue'; }
+async function playAll(L) {
+  const btn = $('#playall'), was = btn.textContent[0] === '■', run = ++allRun;
+  lineRun++; if (player) player.pause();
+  $$('.lplay.on').forEach(x => x.classList.remove('on')); $$('.sent.saying').forEach(x => x.classList.remove('saying'));
+  playAllLabel(!was);
+  if (was) return;
+  for (let li = 0; li < L.lines.length; li++) {
+    const b = $(`[data-lplay="${li}"]`);
+    if (run !== allRun || !btn.isConnected) return;
+    if (!L.lines[li].audio || !b) continue;
+    b.closest('.sent').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    await playLine(li, b);
+    if (run !== allRun || !btn.isConnected) return;
+    await new Promise(r => setTimeout(r, 450));
+  }
+  if (run === allRun) playAllLabel(false);
+}
 async function playLine(li, btn) {
   const run = ++lineRun, L = DATA.lessons.find(l => location.hash.endsWith('-' + l.id));
   if (!L) return;
@@ -2250,7 +2272,7 @@ async function playLine(li, btn) {
   const rec = L.lines[li].audio;
   if (rec) {   // a native speaker's recording of the whole line
     const sent = btn.closest('.sent'); if (sent) sent.classList.add('saying');
-    await new Promise(res => { try { if (player) player.pause(); player = new Audio(rec); player.onended = res; player.onerror = res; player.play().catch(res); } catch { res(); } });
+    await new Promise(res => { try { if (player) player.pause(); player = new Audio(rec); player.onended = res; player.onerror = res; player.onpause = res; player.play().catch(res); } catch { res(); } });
     if (sent) sent.classList.remove('saying');
     if (run === lineRun) btn.classList.remove('on');
     return;

@@ -95,6 +95,14 @@ jobs:
         # if the MOE site cannot be reached, publish without sound rather than not at all
         continue-on-error: true
 
+      - name: Synthetic voice of the lessons (branch lesson-audio, tools/tts.py)
+        run: |
+          git fetch -q --depth 1 origin lesson-audio
+          mkdir -p app/dist/audio/tts
+          git archive FETCH_HEAD | tar -x -C app/dist/audio/tts
+        # public repository: no credentials needed; without the branch the lines play word by word
+        continue-on-error: true
+
       - name: App (second pass, with the recordings)
         run: make app
 

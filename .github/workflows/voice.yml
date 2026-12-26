@@ -1,0 +1,110 @@
+# Synthetic voice of the dialogue lines (tools/tts.py): makes the clips of new or changed lines, stores them on the
+# branch `lesson-audio` (kept apart so that clones of the code stay small) and rebuilds the site.
+# No secret, no paid service: the model runs on the free runners of a public repository.
+name: Lesson voice
+
+on:
+  push:
+    branches: [main]
+    paths: ['course/lessons/*.yaml', 'course/perfectionnement/*.yaml', 'course/literature/*.yaml', 'tools/tts.py', '.github/workflows/voice.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voice
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+      total: ${{ steps.p.outputs.total }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: pip install PyYAML==6.0.2
+      - id: p
+        run: |
+          git fetch -q --depth 1 origin lesson-audio && git worktree add -q --detach clips FETCH_HEAD || mkdir -p clips
+          n=$(python3 tools/tts.py --missing clips)
+          k=$(( (n + 24) / 25 )); [ $k -gt 16 ] && k=16
+          echo "::notice::$n lines to voice, $k machines"
+          echo "total=$k" >> "$GITHUB_OUTPUT"
+          echo "shards=$(python3 -c "print(list(range($k)))")" >> "$GITHUB_OUTPUT"
+
+  make:
+    needs: plan
+    if: needs.plan.outputs.total != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get install -y -q ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          # the CPU build is much smaller; the ordinary one does the same job if it is not offered
+          pip install -q torch==2.16.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu || pip install -q torch==2.16.0 torchaudio==2.11.1
+          pip install -q omnivoice==0.2.1 PyYAML==6.0.2
+      - run: |
+          git fetch -q --depth 1 origin lesson-audio && git worktree add -q --detach clips FETCH_HEAD || mkdir -p clips
+          python3 tools/tts.py --have clips --out new --shard ${{ matrix.shard }}/${{ needs.plan.outputs.total }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: voice-${{ matrix.shard }}
+          path: new
+          if-no-files-found: ignore
+          retention-days: 7
+
+  publish:
+    needs: [plan, make]
+    if: always() && needs.plan.outputs.total != '0' && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: pip install PyYAML==6.0.2
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: voice-*
+          path: new
+          merge-multiple: true
+      - name: Store the clips and rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p new
+          made=$(find new -name '*.mp3' | wc -l)
+          if [ "$made" = 0 ]; then echo "::error::no clip was made"; exit 1; fi
+          if git fetch -q --depth 1 origin lesson-audio; then
+            git worktree add -q -B lesson-audio clips FETCH_HEAD
+          else
+            git worktree add -q --orphan -b lesson-audio clips
+          fi
+          cp new/*.mp3 clips/
+          python3 tools/tts.py --clean clips
+          left=$(python3 tools/tts.py --missing clips)
+          cd clips
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Lesson voice: $made clips"
+          git push origin lesson-audio
+          cd ..
+          echo "::notice::$made clips made, $left lines left"
+          # a push made with this token starts no other workflow: start them by hand
+          gh workflow run pages.yml --ref main
+          if [ "$left" != 0 ]; then gh workflow run voice.yml --ref main; fi

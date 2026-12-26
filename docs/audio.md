@@ -17,3 +17,16 @@ The workflow does all this and carries on without sound if the MOE site is unrea
   and saves flagged lines in `course/audio/flags.yaml`.
 - These clips are **committed** (`.gitignore` has an exception for `course/audio/lessons/*.mp3`). They are not under the
   course licence: used with the speaker's permission in this app only (`LICENSE-CONTENT.md`).
+
+## Synthetic voice (26 Dec 2026)
+The owner chose OmniVoice-Taigi-SuiSiann by ear on lessons 1 and 進修 71 (one Taiwanese female voice, fed with the lesson's
+Tâi-lô). `tools/tts.py` makes one clip per dialogue line of the lessons, 進修 and 文學.
+- **Automatic:** the workflow *Lesson voice* (`voice.yml`) runs when a lesson changes, makes only the missing clips on
+  up to 16 free runners (1 to 2 minutes a line), stores them on the branch `lesson-audio` and rebuilds the site. If
+  lines are left it starts itself again.
+- **Never out of date:** the clip's name carries a hash of the text read. An edited line plays word by word until its
+  new clip is there.
+- **Order:** native recording, then the ministry's recording of the same sentence, then the synthetic clip.
+- **Limits:** one voice for all speakers; not checked by a native speaker, so not a reference for a tone. Numbers in a
+  line must be written in Tâi-lô. To replace every clip (better model), change `VOICE` in `tools/tts.py`.
+- **Licence:** non-commercial only (see `ATTRIBUTION.md`).
