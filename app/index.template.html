@@ -334,6 +334,10 @@ span.tok { cursor: pointer; border-radius: 4px; }
 .wc-h { font-family: var(--f-han); font-size: 2.8rem; font-weight: 700; line-height: 1.1; }
 .wc-t { font-size: 1.45rem; font-weight: 600; }
 .wc-s { color: var(--sub); font-size: .9rem; }
+/* the characters' Mandarin reading: small and grey beside the Tâi-lô, in the part of the card that never scrolls away */
+.wc-r { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; }
+.wc-py { color: var(--sub); font-family: var(--f-rom); font-size: .9rem; font-weight: 400; }
+.wc-py i { font-style: normal; font-family: var(--f-han); font-size: .75rem; margin-right: .25rem; opacity: .75; }
 .wc-sec { display: flex; flex-direction: column; gap: .2rem; }
 .wc-sec h3 { margin: 0; font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--sub); }
 .wc-gloss { font-size: 1.15rem; font-weight: 600; }
@@ -1714,10 +1718,31 @@ function glossSrc(c) {
     : s === 'maryknoll' ? 'Maryknoll dictionary (1976)' : s === 'parts' ? 'from its parts' : esc(s);
   return `<div class="wc-src">${t}</div>`;
 }
+// The Mandarin reading of a word's own characters (not of its Mandarin equivalent: 食 shí, not 吃 chī), for the top of
+// the card. DATA.hpy (tools/zh_words.py han_pinyin): c = {syllable: characters}, a = {character: its other readings},
+// w = {word: pinyin} where a word is not read as its characters one by one (銀行). A character Mandarin does not have
+// (𪜶) shows a dash; nothing at all is shown when none has a reading.
+const HPY = DATA.hpy || { c: {}, a: {}, w: {} };
+let HPY1 = null;
+function hanPy(h) {
+  if (!HPY1) { HPY1 = new Map(); for (const y in HPY.c) for (const c of HPY.c[y]) HPY1.set(c, y); }
+  const cs = [...String(h || '')].filter(c => /[\u3400-\u9fff\uf900-\ufaff\u{20000}-\u{3ffff}]/u.test(c)), out = [];
+  if (cs.length === 1) return HPY1.has(cs[0]) ? [HPY1.get(cs[0]), ...(HPY.a[cs[0]] || '').split(' ').filter(Boolean)].join(' / ') : '';
+  let known = false;
+  for (let i = 0; i < cs.length;) {
+    let k = Math.min(8, cs.length - i);
+    while (k > 1 && !HPY.w[cs.slice(i, i + k).join('')]) k--;
+    const y = k > 1 ? HPY.w[cs.slice(i, i + k).join('')] : HPY1.get(cs[i]);
+    if (y) known = true;
+    out.push(y || '–'); i += k;
+  }
+  return known ? out.join(' ') : '';
+}
+const hanPyHTML = h => { const y = hanPy(h); return y ? `<span class="wc-py" lang="zh-Latn-pinyin" title="These characters read in Mandarin"><i lang="zh-Hant">華</i>${esc(y)}</span>` : ''; };
 function openCard(id, w) {
   const c = id ? DATA.dict[id] : null, sh = $('#sheet');
   sh.classList.remove('zh'); sh._reopen = { open: () => openCard(id, w), label: c ? c.hanji : (w ? w.h : 'the card') };
-  const top = (h, t, extra, btn) => `<div class="grab"></div><div class="wc-top"><div><div class="wc-h">${esc(h)}</div><div class="wc-t">${esc(t)}</div>${extra || ''}</div><div class="wc-btns">${btn || ''}<button class="x" aria-label="Close">×</button></div></div>`;
+  const top = (h, t, extra, btn) => `<div class="grab"></div><div class="wc-top"><div><div class="wc-h">${esc(h)}</div><div class="wc-r"><span class="wc-t">${esc(t)}</span>${hanPyHTML(h)}</div>${extra || ''}</div><div class="wc-btns">${btn || ''}<button class="x" aria-label="Close">×</button></div></div>`;
   if (!c) sh.innerHTML = top(w ? w.h : '', w ? w.t : '') + '<p class="empty">A name, or a word not in the dictionaries.</p>';
   else {
     const [pc, pt] = cog(id);

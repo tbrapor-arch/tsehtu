@@ -476,6 +476,12 @@ print(f"Mandarin words: {len(data['zh'])} in the shared table ({_zsize(data['zh'
       f"{len(data['zhx'])} texts ({_zsize(data['zhx'])} KB), {len(zh_texts)} texts; {_zbad} shown differently by the browser")
 if _zbad:
     raise SystemExit('zh_words: the browser would cut or read some Mandarin texts differently (see above)')
+# the Mandarin reading of a Taigi word's own characters, small at the top of every card (hanPy() in the template). One
+# table for all cards, the private module's too: it covers the whole dictionary database, not only the app's words.
+data['hpy'] = zh_words.han_pinyin(sorted({h for (h,) in cards.con.execute('SELECT DISTINCT hanji FROM entry') if h}
+                                         | {c['hanji'] for c in dictionary.values()}))
+print(f"Pinyin of the cards' characters: {sum(map(len, data['hpy']['c'].values()))} characters, "
+      f"{len(data['hpy']['w'])} words read otherwise ({_zsize(data['hpy'])} KB)")
 # the public table, for the private module's build (exam/zh.json then carries only the words this one lacks)
 # (and its texts, for measuring the cut: data/build is never committed)
 json.dump({'qt': data['zhqt'], 'words': data['zh'], 'x': data['zhx'], 'texts': zh_texts},
@@ -491,7 +497,9 @@ modules = '\n'.join(open(os.path.join(ROOT, 'app/src', name), encoding='utf-8').
 if tpl.count('/*__READER_MODULES__*/') != 1:
     raise ValueError('Missing or duplicated reader module marker')
 tpl = tpl.replace('/*__READER_MODULES__*/', modules)
-tpl = tpl.replace('/*__FONTS__*/', tailo_font_css() + '\n' + ext_font_css(json.dumps(data, ensure_ascii=False)))
+# (not hpy: a lookup table of 12,000 characters, none of them drawn from it)
+tpl = tpl.replace('/*__FONTS__*/', tailo_font_css() + '\n' + ext_font_css(json.dumps(
+    {k: v for k, v in data.items() if k != 'hpy'}, ensure_ascii=False)))
 # the data goes into <script type="application/json">: every '<' is escaped (still valid JSON, the same string once
 # parsed) so no '</script' or '<!--' in the text can end or confuse the block
 # Independent inert JSON blocks. Escape every '<' to keep script boundaries intact.

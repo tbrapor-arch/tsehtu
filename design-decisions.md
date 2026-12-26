@@ -30,6 +30,11 @@ from the numbers under each line (previous / next); the full list is folded at t
 and a Pronunciation section listing the lesson's words that have other common readings (pick the one to display).
 
 ## Word card
+**The characters read in Mandarin** (owner, 26 Dec 2026): small and grey beside the Tâi-lô in the header, so it is seen
+without scrolling: 食 tsia̍h 華 shí / sì. It is the reading of the word's *own characters*, not of its Mandarin equivalent
+(吃 chī stays in the Mandarin section). Every card has it, the private module's too: `hanPy()` reads one table
+(`DATA.hpy`, `zh_words.han_pinyin()`). A character Mandarin does not have shows a dash; no reading, no line.
+
 Header (characters, Tâi-lô, close button) stays visible while scrolling. Order: label (Taigi only / false friend…),
 English, Mandarin equivalents with pinyin and English (CC-CEDICT), MOE definitions (Chinese, unaltered: CC BY-ND),
 example, pronunciation choices, "Around Taiwan" table (folded), parts, add to review.

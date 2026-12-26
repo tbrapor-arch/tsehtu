@@ -792,6 +792,50 @@ class Lexicon:
         return dict(sorted(self.exc.items()))
 
 
+def han_pinyin(words):
+    """The Mandarin reading of the characters of Taigi words, for the small line at the top of every word card (hanPy()
+    in the template): {'c': {syllable: characters}, 'a': {character: its other usual readings}, 'w': {word: pinyin}}.
+    'w' holds only the CC-CEDICT words met in `words` (whole or inside one) whose reading is not simply that of their
+    characters (銀行 yínháng, 東西 dōngxi). 'c' covers every character of CC-CEDICT and of `words`; one that neither
+    CC-CEDICT nor pypinyin (Unihan) reads (𪜶) is left out: the card then shows nothing, never a guess."""
+    m = model()
+    one, other = {}, {}
+    for c in sorted({c for w in words for c in w if HAN.match(c)} | {w for w in m.ced if len(w) == 1}):
+        rs = [r for r in m.readings(c) if not r[0][:1].isupper()] or m.readings(c)
+        if rs:
+            d = m.default_reading(c, rs)
+            one[c] = marks(rs[d][0].lower())
+            # the others a reader may meet: not the ones CC-CEDICT gives only as variant / archaic / "used in"
+            alt = [marks(r[0].lower()) for i, r in enumerate(rs) if i != d and not r[0][:1].isupper()
+                   and r[3] and not all(MINOR.search(g) or REF.match(g) for g in r[3])]
+            bare = norm_num(rs[d][0])[:-1]
+            alt = [a for a in alt if a != bare]    # only the neutral tone of the same syllable (頭 tóu, tou): no news
+            if alt:
+                other[c] = ' '.join(alt[:3])
+        elif m.py:
+            y = m.py(c)[0]
+            if re.fullmatch(r'[a-zü]+[1-5]', y):
+                one[c] = marks(y)
+    seen, multi = set(), {}
+    for w in words:
+        for i in range(len(w)):
+            for k in range(2, min(MAXN, len(w) - i) + 1):
+                x = w[i:i + k]
+                if x in seen or not m.ced.get(x):
+                    continue
+                seen.add(x)
+                rs = m.readings(x)
+                if not rs:
+                    continue
+                py = marks(rs[m.default_reading(x, rs)][0].lower())
+                if py != ' '.join(one.get(c, '') for c in x):
+                    multi[x] = py
+    by = {}
+    for c, y in one.items():
+        by[y] = by.get(y, '') + c
+    return {'c': by, 'a': other, 'w': multi}
+
+
 def browser(text, table, exc):
     """what the app shows for a text from a table and exceptions (zhCut/zhLine in the template), for check()"""
     M = model()
