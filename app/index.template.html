@@ -844,7 +844,14 @@ function partThree(byId, next) {
       <span class="sub" style="font-size:.85rem">${bdone} done · ${ls.length} written · ${nch} characters</span></section>
     <div class="lgrid pgrid">${ls.map(tile).join('')}</div>`;
 }
-function recallFields(c) { return [c.hanji, c.tailo || c.tkey, c.gloss || (c.mandarin || []).join('、')]; }
+// A card built from its parts has no Tâi-lô of its own: join theirs (the numbered key is only the last resort).
+function rom(c) {
+  if (c.tailo) return c.tailo;
+  const ps = (c.parts || []).map(p => DATA.dict[p]);
+  if (ps.length > 1 && ps.every(p => p && p.tailo)) return ps.map((p, i) => i ? p.tailo.toLowerCase() : p.tailo).join('-');
+  return c.tkey;
+}
+function recallFields(c) { return [c.hanji, rom(c), c.gloss || (c.mandarin || []).join('、')]; }
 function showStudyHub() {
   renderTabs('review');
   const main = $('#main'), keys = personalLists();
@@ -1227,7 +1234,7 @@ function showChars() {
     return `<tr class="crow ${taught(x) ? 'taught' : ''}"><td class="cc"><button class="han cbig" ${x.id ? `data-word="${esc(x.id)}"` : 'disabled'} aria-label="${esc(x.c)}">${esc(x.c)}</button></td>
       <td><span class="vr">${esc(x.r.join(' / '))}</span>${x.tier === 'mostly' ? ' <span class="ctag" title="Mandarin has it in one to three rare words">rare in Mandarin</span>' : ''}${taught(x) ? ` <button class="ctag lk" data-go="lesson-${x.L}">${esc(lname(x.L))}</button>` : ''}
         ${charEn(c) ? `<div class="ve">${esc(charEn(c))}</div>` : ''}
-        <div class="cw">${x.w.filter(id => DATA.dict[id]).map(id => { const d = DATA.dict[id]; return `<button class="cwd" data-word="${esc(id)}"><span class="han">${esc(d.hanji)}</span> <span class="rom">${esc(d.tailo || d.tkey)}</span>${charEn(d) ? `<small>${esc(charEn(d))}</small>` : ''}</button>`; }).join('')}</div>${Exam.on ? `<div data-xchar="${esc(x.c)}"></div>` : ''}</td></tr>`; };
+        <div class="cw">${x.w.filter(id => DATA.dict[id]).map(id => { const d = DATA.dict[id]; return `<button class="cwd" data-word="${esc(id)}"><span class="han">${esc(d.hanji)}</span> <span class="rom">${esc(rom(d))}</span>${charEn(d) ? `<small>${esc(charEn(d))}</small>` : ''}</button>`; }).join('')}</div>${Exam.on ? `<div data-xchar="${esc(x.c)}"></div>` : ''}</td></tr>`; };
   const m = $('#main');
   m.innerHTML = `<div class="col">
     ${pracHead('chars', 'the characters only Taigi writes')}
@@ -1276,7 +1283,7 @@ function jtRow(x, n, LB, pre) {
       <span class="jr"><span class="vr rom">${esc(x.r.join(' / '))}</span>${pre ? '' : `<small class="jno">#${n}</small>`}${x.tier === 'mostly' ? ' <span class="ctag" title="Mandarin has it in one to three rare words">rare in Mandarin</span>' : ''}${x.L != null ? ` <button class="ctag lk" data-go="lesson-${x.L}">first in ${esc(lname(x.L))}</button>` : ''}</span></div>
     ${x.en ? `<div class="ve">${esc(x.en)}</div>` : ''}
     ${x.zh ? `<div class="jzh"><span class="jlab">Mandarin</span> ${(x.zhs || [x.zh]).map(z => `<span class="han">${zhLine(z[0])}</span> <span class="zpy">${esc((zhSenses(z[0])[0] || [])[0] ? zhPy(zhSenses(z[0])[0][0]) : z[1])}</span>`).join(' · ')}</div>` : ''}
-    ${w.length ? `<div class="cw">${w.map((id, i) => { const d = DATA.dict[id]; return `<button class="cwd${i ? '' : ' main'}" data-word="${esc(id)}"><span class="han">${esc(d.hanji)}</span> <span class="rom">${esc(d.tailo || d.tkey)}</span>${charEn(d) ? `<small>${esc(charEn(d))}</small>` : ''}</button>`; }).join('')}</div>` : ''}
+    ${w.length ? `<div class="cw">${w.map((id, i) => { const d = DATA.dict[id]; return `<button class="cwd${i ? '' : ' main'}" data-word="${esc(id)}"><span class="han">${esc(d.hanji)}</span> <span class="rom">${esc(rom(d))}</span>${charEn(d) ? `<small>${esc(charEn(d))}</small>` : ''}</button>`; }).join('')}</div>` : ''}
     ${Exam.on ? `<div data-xchar="${esc(x.c)}"></div>` : ''}
     ${x.ro ? '<p class="sub jro">The dictionary gives only the reading.</p>' : ''}
     ${x.ex ? jtEx(x.ex, tk + 'a', LB) : ''}
@@ -1757,12 +1764,12 @@ function openCard(id, w) {
       return `<button data-part="${esc(p)}"><span class="han">${esc(q.hanji)}</span>${q.gloss ? `<span class="g">${esc(short(q.gloss))}</span>` : ''}</button>`; }).join('<span class="plus" aria-hidden="true">+</span>')}</div></div>` : '';
     // other ways to cut the line at this word: dictionary words starting on the same character, longest first
     const xs = (w && w.x || []).filter(x => DATA.dict[x]);
-    const splits = xs.length > 1 ? `<div class="wc-sec"><h3>Other splits</h3><div class="splits">${xs.map(x => `<button data-split="${esc(x)}" aria-pressed="${x === id}"><span class="han">${esc(DATA.dict[x].hanji)}</span><span class="r">${esc(DATA.dict[x].tailo || DATA.dict[x].tkey)}</span></button>`).join('')}</div></div>` : '';
+    const splits = xs.length > 1 ? `<div class="wc-sec"><h3>Other splits</h3><div class="splits">${xs.map(x => `<button data-split="${esc(x)}" aria-pressed="${x === id}"><span class="han">${esc(DATA.dict[x].hanji)}</span><span class="r">${esc(rom(DATA.dict[x]))}</span></button>`).join('')}</div></div>` : '';
     const src = { moe: '教育部臺灣台語常用詞辭典 (MOE), CC BY-ND 3.0 TW', itaigi: 'iTaigi, CC0', taihoa: '台華線頂對照典, CC BY-SA 4.0', tgb: '台灣白話基礎語句, CC BY-SA 4.0' }[c.source];
     // add to the list of the page being read: a bookmark in the card's top corner (filled once the word is in it)
     const lk = listHere(), onL = inList(lk, id), alsoL = Object.keys(lists).filter(k => k !== lk && !k.startsWith('custom:') && inList(k, id));
     const addBtn = `<button class="wc-add ${onL ? 'on' : ''}" id="add-card" data-list="${esc(lk)}" aria-pressed="${onL}" aria-label="${onL ? `In ${esc(listTitle(lk))}: tap to remove` : `Add to ${esc(listTitle(lk))}`}" title="${onL ? 'In' : 'Add to'} ${esc(listTitle(lk))}"><svg viewBox="0 0 24 24" fill="${onL ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>${esc(listTitle(lk))}</span></button>`;
-    sh.innerHTML = top(c.hanji, c.tailo || (w && w.t) || c.tkey, spoken + (c.audio ? `<button class="btn small line play" id="play" aria-label="Play the recording">▶ Listen</button>` : ''), addBtn) + comp + splits + `
+    sh.innerHTML = top(c.hanji, c.tailo || (w && w.t) || rom(c), spoken + (c.audio ? `<button class="btn small line play" id="play" aria-label="Play the recording">▶ Listen</button>` : ''), addBtn) + comp + splits + `
       ${pt || c.rank ? `<div class="row">${pt ? `<span class="pill ${pc}">${pt}</span>` : ''}${c.rank ? `<span class="pos">#${c.rank} most common</span>` : ''}${c.wenbai && c.wenbai !== 'substitute-char' ? `<span class="pos">${esc(c.wenbai)} reading</span>` : ''}</div>` : ''}
       ${c.gloss ? `<div class="wc-sec"><h3>English</h3><div class="wc-gloss">${esc(c.gloss)}</div>${glossSrc(c)}</div>` : ''}
       ${c.mand && c.mand.length ? `<div class="wc-sec"><h3>Mandarin${c.hsk ? ` · HSK ${c.hsk}` : ''}</h3><ul class="mlist">${c.mand.map(m => `<li><span class="han">${esc(m.w)}</span> <span class="py">${esc(m.py)}</span>${m.en ? ` <span class="men">${esc(m.en)}</span>` : ''}</li>`).join('')}</ul></div>` : (c.mandarin && c.mandarin.length ? `<div class="wc-sec"><h3>Mandarin</h3><div class="han">${c.mandarin.map(esc).join('、')}</div></div>` : '')}
@@ -1774,8 +1781,8 @@ function openCard(id, w) {
         <span class="pos">Tap the one you want to see in lessons.</span></div>` : ''}
       ${c.dialect && c.dialect.length ? `<details class="wc-sec around"><summary>Around Taiwan</summary><div class="vwrap"><table class="ptable"><tbody>
         ${c.dialect.map(d => Object.entries(d.places).map(([p, r]) => `<tr><td class="han">${esc(d.char)}</td><td class="han">${esc(p)}</td><td>${esc(r)}</td></tr>`).join('')).join('')}</tbody></table></div></details>` : ''}
-      ${c.in && c.in.length ? `<div class="wc-sec"><h3>Used in</h3><div class="parts">${c.in.filter(p => DATA.dict[p]).map(p => `<button data-part="${esc(p)}"><span class="han">${esc(DATA.dict[p].hanji)}</span> ${esc(DATA.dict[p].tailo || DATA.dict[p].tkey)}</button>`).join('')}</div></div>` : ''}
-      ${c.parts && c.parts.length && cps.length < 2 ? `<div class="wc-sec"><h3>Made of</h3><div class="parts">${c.parts.map(p => `<button data-part="${esc(p)}"><span class="han">${esc(DATA.dict[p].hanji)}</span> ${esc(DATA.dict[p].tailo || DATA.dict[p].tkey)}</button>`).join('')}</div></div>` : ''}
+      ${c.in && c.in.length ? `<div class="wc-sec"><h3>Used in</h3><div class="parts">${c.in.filter(p => DATA.dict[p]).map(p => `<button data-part="${esc(p)}"><span class="han">${esc(DATA.dict[p].hanji)}</span> ${esc(rom(DATA.dict[p]))}</button>`).join('')}</div></div>` : ''}
+      ${c.parts && c.parts.length && cps.length < 2 ? `<div class="wc-sec"><h3>Made of</h3><div class="parts">${c.parts.map(p => `<button data-part="${esc(p)}"><span class="han">${esc(DATA.dict[p].hanji)}</span> ${esc(rom(DATA.dict[p]))}</button>`).join('')}</div></div>` : ''}
       ${alsoL.length ? `<span class="sub" style="font-size:.85rem">Also in your lists: ${alsoL.map(k => esc(listTitle(k))).join(', ')}</span>` : ''}
       ${src ? `<div class="wc-src">Source: ${esc(src)}${c.audio ? '. Recording: same dictionary, CC BY-ND 3.0 TW.' : ''}</div>` : ''}`;
     $('#add-card', sh).onclick = e => { const lk = e.currentTarget.dataset.list, on = !inList(lk, id); listSet(lk, [id], on); toast(on ? `Added to ${listTitle(lk)}` : `Removed from ${listTitle(lk)}`); openCard(id, w); const h = location.hash.slice(1); if (/^list-/.test(h)) { route.keepSheet = true; route(); route.keepSheet = false; } else markListed(); };
@@ -1950,7 +1957,7 @@ function showList(k) {
       <span class="rom">${ids.length} word${ids.length === 1 ? '' : 's'}${lists[k] && lists[k].nm ? ` · ${esc(listBase(k))}` : ''}</span></div>
     ${ids.length ? `<div class="row"><button class="btn" id="lfc">Flashcards →</button><button class="btn small line" data-go="recall-${encodeURIComponent(k)}">Practise words</button><button class="btn small quiet" id="lanki">Copy for Anki</button></div>
     <div class="vwrap"><table class="vtable"><tbody>${ids.map(id => { const c = DATA.dict[id];
-      return `<tr class="${cog(id)[2]}" data-word="${esc(id)}" tabindex="0"><td class="vh">${esc(c.hanji)}</td><td class="vr">${esc(c.tailo || c.tkey)}</td><td class="ve">${esc(c.gloss || '')}</td>
+      return `<tr class="${cog(id)[2]}" data-word="${esc(id)}" tabindex="0"><td class="vh">${esc(c.hanji)}</td><td class="vr">${esc(rom(c))}</td><td class="ve">${esc(c.gloss || '')}</td>
         <td><button class="icon" data-rm="${esc(id)}" aria-label="Remove ${esc(c.hanji)} from this list">×</button></td></tr>`; }).join('')}</tbody></table></div>`
       : `<p class="sub">This list is empty.</p>`}
   </div>`;
@@ -2070,7 +2077,7 @@ function showCard() {
     <div class="row" style="justify-content:space-between"><span class="eyebrow">Review · ${esc(sess.title)}</span><span class="sub">${Math.min(sess.i + 1, sess.queue.length)} / ${sess.queue.length}</span></div>
     <div class="bar" aria-hidden="true"><i style="width:${Math.round(100 * sess.i / sess.queue.length)}%"></i></div>
     <div class="card raised fc" aria-live="polite">${front}
-      ${sess.flipped ? `<div class="answer"><span class="han ah">${esc(c.hanji)}</span><span class="r">${esc(c.tailo || c.tkey)}</span>
+      ${sess.flipped ? `<div class="answer"><span class="han ah">${esc(c.hanji)}</span><span class="r">${esc(rom(c))}</span>
           ${c.audio ? `<button class="btn small line" id="rplay">▶ Listen</button>` : ''}
           ${pt ? `<span class="pill ${pc}">${pt}</span>` : ''}${c.gloss ? `<span>${esc(c.gloss)}</span>` : ''}
           ${c.mandarin && c.mandarin.length ? `<span class="zh">華語 ${c.mandarin.slice(0, 3).map(esc).join('、')}</span>` : ''}</div>

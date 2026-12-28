@@ -57,6 +57,9 @@ The `new_words` English is matched on **characters + reading**, not on the readi
 take another word's English (until 21 Oct 2026 it did: 闊 khuah showed 渴's "thirsty", 講 kóng 管's "tube", 的 ê 鞋's
 "shoe" — 60 cards). The course English is stored per (characters, reading) pair, so 踮 tiàm 'stay at' and 店 tiàm 'shop' each keep
 their own (a second pass on 21 Oct 2026 fixed 52 more cards). The reading alone is used only for a romanised word.
+The borrowed Maryknoll/Embree English follows the same rule for a word Mandarin writes the same way (28 Dec 2026): 電機
+tiān-ki showed 奠基's "lay the foundation of a building". `tools/enrich.py` now takes a reading-only match for such a
+word only if the entry shares a character with it.
 After changing `tools/english.py`, diff every card's `gloss` before/after a `make app` build.
 A word's card is taken from a dictionary entry only if that entry writes the word with the same characters (or
 variant forms: 臺/台, 脣/唇, 份/分…, `cards.VARIANT_PAIRS`). Before 28 Oct 2026 any entry with the same sound could be

@@ -54,17 +54,27 @@ cur.executemany('UPDATE entry SET mandarin_best=?, hsk_old=?, hsk_new=?, cognate
 
 # 3. English gloss for MOE entries borrowed from Maryknoll/Embree (same tkey; prefer same Hàn-jī)
 eng = {}
+by_tk = {}   # {tkey: [(their characters, English)]} in the order a reading-only match is tried
 for src in ('embree', 'maryknoll'):  # maryknoll last = preferred
     for tk, h, en in cur.execute('SELECT tkey, hanji, english FROM entry WHERE source=? AND english IS NOT NULL', (src,)):
         eng[(tk, h)] = en
-        eng.setdefault((tk, None), en)
+        by_tk.setdefault(tk, []).append((h, en))
 upd = []
 moe_tk = {}
 for (tk,) in cur.execute("SELECT tkey FROM entry WHERE source='moe'"):
     moe_tk[tk] = moe_tk.get(tk, 0) + 1
 for eid, tk, h in cur.execute("SELECT id, tkey, hanji FROM entry WHERE source='moe'").fetchall():
-    # exact Hàn-jī match, or romanisation-only match when the reading is unambiguous in MOE
-    en = eng.get((tk, h)) or (eng.get((tk, None)) if moe_tk[tk] == 1 else None)
+    # exact Hàn-jī match, or romanisation-only match when the reading is unambiguous in MOE. Maryknoll and Embree give
+    # Mandarin characters, not Taigi ones, so a different spelling is normal (古錐 -> 可愛). But a word Mandarin writes
+    # the same way (電機) must share a character with their entry: otherwise it is another word that only sounds the
+    # same (奠基, "lay the foundation of a building"), and the Mandarin word's own English is used instead
+    en = eng.get((tk, h))
+    if not en and moe_tk[tk] == 1 and by_tk.get(tk):
+        words = [w for (w,) in cur.execute('SELECT word FROM mandarin WHERE entry_id=?', (eid,)).fetchall()]
+        same_in_mandarin = bool(h) and len(h) > 1 and h in words
+        known = set(''.join(words) + (h or ''))
+        en = next((e for nh, e in by_tk[tk]
+                   if not same_in_mandarin or not nh or nh.isascii() or set(nh) & known), None)
     if en:
         upd.append((en[:400], eid))
 cur.executemany('UPDATE entry SET english=? WHERE id=?', upd)
