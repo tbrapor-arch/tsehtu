@@ -38,12 +38,22 @@ def load_cedict(path=CEDICT_JSON):
     return ced
 
 
-def cedict_en(ced, word, limit=90):
+# Taiwan spellings CC-CEDICT files under the other form (陽台 is there as 陽臺): tried only when the word itself has no sense
+CED_FORMS = [('台', '臺'), ('臺', '台'), ('裡', '裏'), ('床', '牀'), ('佈', '布'), ('布', '佈'), ('舖', '鋪'), ('姊', '姐'),
+             ('祕', '秘'), ('份', '分'), ('煙', '菸'), ('菸', '煙'), ('佔', '占'), ('占', '佔'), ('溼', '濕'), ('甚麼', '什麼')]
+
+
+def _ced_senses(ced, word):
     e = ced.get(word)
-    if not e:
-        return ''
-    gs = [re.sub(r'\s*\(CL:[^)]*\)', '', g) for g in e['english'] if not g.startswith(SKIP)]
-    return '; '.join(g for g in gs if g)[:limit]
+    gs = [re.sub(r'\s*\(CL:[^)]*\)', '', g) for g in e['english'] if not g.startswith(SKIP)] if e else []
+    return [g for g in gs if g]
+
+
+def cedict_en(ced, word, limit=90):
+    gs = _ced_senses(ced, word)
+    if not gs and len(word) > 1:      # not there, or only as "variant of …"
+        gs = next(filter(None, (_ced_senses(ced, word.replace(a, b)) for a, b in CED_FORMS if a in word)), [])
+    return '; '.join(gs)[:limit]
 
 
 def load_written(path=WRITTEN):
